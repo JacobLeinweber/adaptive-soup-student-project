@@ -1,0 +1,133 @@
+method,selection,transfer,criterion,kind,combination,criterion_value,origin,learning_rate,source_ce_weight,alignment_weight
+deep_coral,group,all,src_ce,label-free,48,0.847465,random,0.01,0.532042,3.01183
+deep_coral,per_transfer,MHEALTH_to_PAMAP2,src_ce,label-free,71,0.110757,random,0.005,5.8469,0.581228
+deep_coral,per_transfer,MHEALTH_to_RealWorld,src_ce,label-free,20,0.0808228,random,0.01,6.44658,9.84688
+deep_coral,per_transfer,PAMAP2_to_MHEALTH,src_ce,label-free,74,0.441191,random,0.005,2.0313,3.04581
+deep_coral,per_transfer,PAMAP2_to_RealWorld,src_ce,label-free,19,0.259466,random,0.005,4.65192,6.48205
+deep_coral,per_transfer,RealWorld_to_MHEALTH,src_ce,label-free,56,0.981848,random,0.005,0.115939,4.35132
+deep_coral,per_transfer,RealWorld_to_PAMAP2,src_ce,label-free,46,1.02487,random,0.01,2.65585,8.16553
+deep_coral,group,all,src_macro_f1,label-free,20,0.793802,random,0.01,6.44658,9.84688
+deep_coral,per_transfer,MHEALTH_to_PAMAP2,src_macro_f1,label-free,71,0.896418,random,0.005,5.8469,0.581228
+deep_coral,per_transfer,MHEALTH_to_RealWorld,src_macro_f1,label-free,20,0.996178,random,0.01,6.44658,9.84688
+deep_coral,per_transfer,PAMAP2_to_MHEALTH,src_macro_f1,label-free,11,0.896954,random,0.005,7.79043,5.49262
+deep_coral,per_transfer,PAMAP2_to_RealWorld,src_macro_f1,label-free,21,0.93694,random,0.005,5.37382,3.62971
+deep_coral,per_transfer,RealWorld_to_MHEALTH,src_macro_f1,label-free,78,0.818671,random,0.005,6.70279,4.64601
+deep_coral,per_transfer,RealWorld_to_PAMAP2,src_macro_f1,label-free,60,0.772402,random,0.005,0.60964,6.85051
+deep_coral,group,all,dev_ce,label-free,73,-30454.8,random,0.001,3.94592,0.401123
+deep_coral,per_transfer,MHEALTH_to_PAMAP2,dev_ce,label-free,6,-335.851,random,0.001,4.79049,1.25985
+deep_coral,per_transfer,MHEALTH_to_RealWorld,dev_ce,label-free,96,-4032.11,random,0.001,7.34694,1.17577
+deep_coral,per_transfer,PAMAP2_to_MHEALTH,dev_ce,label-free,74,-45.2383,random,0.005,2.0313,3.04581
+deep_coral,per_transfer,PAMAP2_to_RealWorld,dev_ce,label-free,65,-79.6396,random,0.0005,0.506864,9.1536
+deep_coral,per_transfer,RealWorld_to_MHEALTH,dev_ce,label-free,4,-16.1479,random,0.01,4.04079,0.25679
+deep_coral,per_transfer,RealWorld_to_PAMAP2,dev_ce,label-free,73,-182707,random,0.001,3.94592,0.401123
+deep_coral,group,all,fst_ce,few-shot,3,3.31599,random,0.001,0.163256,5.54789
+deep_coral,per_transfer,MHEALTH_to_PAMAP2,fst_ce,few-shot,42,3.92339,random,0.005,0.451496,1.4152
+deep_coral,per_transfer,MHEALTH_to_RealWorld,fst_ce,few-shot,3,4.18855,random,0.001,0.163256,5.54789
+deep_coral,per_transfer,PAMAP2_to_MHEALTH,fst_ce,few-shot,3,2.87657,random,0.001,0.163256,5.54789
+deep_coral,per_transfer,PAMAP2_to_RealWorld,fst_ce,few-shot,48,1.26965,random,0.01,0.532042,3.01183
+deep_coral,per_transfer,RealWorld_to_MHEALTH,fst_ce,few-shot,74,2.57709,random,0.005,2.0313,3.04581
+deep_coral,per_transfer,RealWorld_to_PAMAP2,fst_ce,few-shot,26,0.90806,random,0.01,5.53941,6.49427
+deep_coral,group,all,fst_macro_f1,few-shot,36,0.378571,random,0.01,1.88888,4.28492
+deep_coral,per_transfer,MHEALTH_to_PAMAP2,fst_macro_f1,few-shot,17,0.37381,random,0.001,1.80247,1.54074
+deep_coral,per_transfer,MHEALTH_to_RealWorld,fst_macro_f1,few-shot,96,0.457179,random,0.001,7.34694,1.17577
+deep_coral,per_transfer,PAMAP2_to_MHEALTH,fst_macro_f1,few-shot,3,0.481746,random,0.001,0.163256,5.54789
+deep_coral,per_transfer,PAMAP2_to_RealWorld,fst_macro_f1,few-shot,97,0.630909,random,0.001,2.49094,8.35975
+deep_coral,per_transfer,RealWorld_to_MHEALTH,fst_macro_f1,few-shot,55,0.473846,random,0.0005,2.13299,0.698974
+deep_coral,per_transfer,RealWorld_to_PAMAP2,fst_macro_f1,few-shot,43,0.749301,random,0.005,3.42729,6.71872
+deep_coral,group,all,oracle,oracle (upper bound),36,0.37058,random,0.01,1.88888,4.28492
+deep_coral,per_transfer,MHEALTH_to_PAMAP2,oracle,oracle (upper bound),17,0.426579,random,0.001,1.80247,1.54074
+deep_coral,per_transfer,MHEALTH_to_RealWorld,oracle,oracle (upper bound),80,0.342858,random,0.005,8.43619,2.5297
+deep_coral,per_transfer,PAMAP2_to_MHEALTH,oracle,oracle (upper bound),3,0.482433,random,0.001,0.163256,5.54789
+deep_coral,per_transfer,PAMAP2_to_RealWorld,oracle,oracle (upper bound),5,0.576197,random,0.0005,2.51315,9.46986
+deep_coral,per_transfer,RealWorld_to_MHEALTH,oracle,oracle (upper bound),55,0.54945,random,0.0005,2.13299,0.698974
+deep_coral,per_transfer,RealWorld_to_PAMAP2,oracle,oracle (upper bound),43,0.742937,random,0.005,3.42729,6.71872
+deep_coral,fixed,all,combination_0,reference,0,,stage2,0.0003,0.101321,4.23035
+deep_coral,fixed,all,combination_1,reference,1,,adatime_hparams,0.0005,0.101321,4.23035
+dann,group,all,src_ce,label-free,28,1.03623,random,0.01,6.38665,1.01067
+dann,per_transfer,MHEALTH_to_PAMAP2,src_ce,label-free,64,0.262574,random,0.0005,0.749444,6.16682
+dann,per_transfer,MHEALTH_to_RealWorld,src_ce,label-free,83,0.430707,random,0.01,1.45025,5.05882
+dann,per_transfer,PAMAP2_to_MHEALTH,src_ce,label-free,10,0.35372,random,0.005,1.28428,3.17794
+dann,per_transfer,PAMAP2_to_RealWorld,src_ce,label-free,37,0.179422,random,0.005,9.20681,5.48123
+dann,per_transfer,RealWorld_to_MHEALTH,src_ce,label-free,65,0.799934,random,0.005,0.380723,9.45624
+dann,per_transfer,RealWorld_to_PAMAP2,src_ce,label-free,16,0.953544,random,0.001,0.824438,3.57253
+dann,group,all,src_macro_f1,label-free,28,0.768417,random,0.01,6.38665,1.01067
+dann,per_transfer,MHEALTH_to_PAMAP2,src_macro_f1,label-free,98,0.899798,random,0.01,4.04332,6.78794
+dann,per_transfer,MHEALTH_to_RealWorld,src_macro_f1,label-free,60,0.893333,random,0.005,3.08199,1.74518
+dann,per_transfer,PAMAP2_to_MHEALTH,src_macro_f1,label-free,85,0.905536,random,0.005,7.54083,7.19691
+dann,per_transfer,PAMAP2_to_RealWorld,src_macro_f1,label-free,37,0.948229,random,0.005,9.20681,5.48123
+dann,per_transfer,RealWorld_to_MHEALTH,src_macro_f1,label-free,47,0.829676,random,0.005,7.2967,5.67952
+dann,per_transfer,RealWorld_to_PAMAP2,src_macro_f1,label-free,14,0.837857,random,0.01,7.83789,7.8845
+dann,group,all,dev_ce,label-free,33,-1.24299e+08,random,0.001,2.33195,0.636843
+dann,per_transfer,MHEALTH_to_PAMAP2,dev_ce,label-free,93,-291.232,random,0.0005,0.665733,3.96374
+dann,per_transfer,MHEALTH_to_RealWorld,dev_ce,label-free,7,-3719.28,random,0.0005,4.37722,2.46616
+dann,per_transfer,PAMAP2_to_MHEALTH,dev_ce,label-free,13,-30761,random,0.005,3.23314,9.06653
+dann,per_transfer,PAMAP2_to_RealWorld,dev_ce,label-free,33,-7.45795e+08,random,0.001,2.33195,0.636843
+dann,per_transfer,RealWorld_to_MHEALTH,dev_ce,label-free,76,-39.4261,random,0.001,8.86255,4.89586
+dann,per_transfer,RealWorld_to_PAMAP2,dev_ce,label-free,12,-3625.66,random,0.0005,9.34861,9.86002
+dann,group,all,fst_ce,few-shot,65,3.26516,random,0.005,0.380723,9.45624
+dann,per_transfer,MHEALTH_to_PAMAP2,fst_ce,few-shot,23,2.63969,random,0.0005,0.416459,8.02265
+dann,per_transfer,MHEALTH_to_RealWorld,fst_ce,few-shot,12,4.44845,random,0.0005,9.34861,9.86002
+dann,per_transfer,PAMAP2_to_MHEALTH,fst_ce,few-shot,99,2.87067,random,0.005,0.46042,5.79407
+dann,per_transfer,PAMAP2_to_RealWorld,fst_ce,few-shot,65,0.438229,random,0.005,0.380723,9.45624
+dann,per_transfer,RealWorld_to_MHEALTH,fst_ce,few-shot,14,1.35989,random,0.01,7.83789,7.8845
+dann,per_transfer,RealWorld_to_PAMAP2,fst_ce,few-shot,99,0.653582,random,0.005,0.46042,5.79407
+dann,group,all,fst_macro_f1,few-shot,65,0.449692,random,0.005,0.380723,9.45624
+dann,per_transfer,MHEALTH_to_PAMAP2,fst_macro_f1,few-shot,29,0.537143,random,0.001,8.53074,8.81191
+dann,per_transfer,MHEALTH_to_RealWorld,fst_macro_f1,few-shot,5,0.590725,random,0.001,3.12417,8.8506
+dann,per_transfer,PAMAP2_to_MHEALTH,fst_macro_f1,few-shot,97,0.452222,random,0.01,6.89169,7.9532
+dann,per_transfer,PAMAP2_to_RealWorld,fst_macro_f1,few-shot,65,0.883232,random,0.005,0.380723,9.45624
+dann,per_transfer,RealWorld_to_MHEALTH,fst_macro_f1,few-shot,56,0.567647,random,0.0005,7.80059,0.580229
+dann,per_transfer,RealWorld_to_PAMAP2,fst_macro_f1,few-shot,7,0.713333,random,0.0005,4.37722,2.46616
+dann,group,all,oracle,oracle (upper bound),9,0.48008,random,0.005,6.16873,3.45151
+dann,per_transfer,MHEALTH_to_PAMAP2,oracle,oracle (upper bound),65,0.505466,random,0.005,0.380723,9.45624
+dann,per_transfer,MHEALTH_to_RealWorld,oracle,oracle (upper bound),5,0.602018,random,0.001,3.12417,8.8506
+dann,per_transfer,PAMAP2_to_MHEALTH,oracle,oracle (upper bound),25,0.470899,random,0.0005,5.09799,1.06275
+dann,per_transfer,PAMAP2_to_RealWorld,oracle,oracle (upper bound),65,0.75178,random,0.005,0.380723,9.45624
+dann,per_transfer,RealWorld_to_MHEALTH,oracle,oracle (upper bound),14,0.600571,random,0.01,7.83789,7.8845
+dann,per_transfer,RealWorld_to_PAMAP2,oracle,oracle (upper bound),99,0.753331,random,0.005,0.46042,5.79407
+dann,fixed,all,combination_0,reference,0,,stage2,0.0003,5.13901,2.94373
+dann,fixed,all,combination_1,reference,1,,adatime_hparams,0.001,5.13901,2.94373
+dsan,group,all,src_ce,label-free,83,0.880327,random,0.01,9.76552,3.28494
+dsan,per_transfer,MHEALTH_to_PAMAP2,src_ce,label-free,78,0.599403,random,0.001,3.11229,4.68032
+dsan,per_transfer,MHEALTH_to_RealWorld,src_ce,label-free,55,0.278651,random,0.01,7.21197,0.849412
+dsan,per_transfer,PAMAP2_to_MHEALTH,src_ce,label-free,2,0.244986,random,0.001,5.16397,2.68623
+dsan,per_transfer,PAMAP2_to_RealWorld,src_ce,label-free,72,0.257153,random,0.01,8.02773,3.71108
+dsan,per_transfer,RealWorld_to_MHEALTH,src_ce,label-free,40,0.749165,random,0.01,6.1064,2.98991
+dsan,per_transfer,RealWorld_to_PAMAP2,src_ce,label-free,69,0.687443,random,0.01,3.48826,1.67274
+dsan,group,all,src_macro_f1,label-free,72,0.765667,random,0.01,8.02773,3.71108
+dsan,per_transfer,MHEALTH_to_PAMAP2,src_macro_f1,label-free,94,0.793333,random,0.01,8.6519,5.17667
+dsan,per_transfer,MHEALTH_to_RealWorld,src_macro_f1,label-free,70,0.890218,random,0.01,5.14563,0.0279068
+dsan,per_transfer,PAMAP2_to_MHEALTH,src_macro_f1,label-free,2,0.925726,random,0.001,5.16397,2.68623
+dsan,per_transfer,PAMAP2_to_RealWorld,src_macro_f1,label-free,94,0.928094,random,0.01,8.6519,5.17667
+dsan,per_transfer,RealWorld_to_MHEALTH,src_macro_f1,label-free,69,0.810319,random,0.01,3.48826,1.67274
+dsan,per_transfer,RealWorld_to_PAMAP2,src_macro_f1,label-free,69,0.796808,random,0.01,3.48826,1.67274
+dsan,group,all,dev_ce,label-free,60,-804.167,random,0.01,4.13988,5.74331
+dsan,per_transfer,MHEALTH_to_PAMAP2,dev_ce,label-free,49,-148.096,random,0.005,8.42976,6.23328
+dsan,per_transfer,MHEALTH_to_RealWorld,dev_ce,label-free,68,-495.714,random,0.005,3.8325,7.44418
+dsan,per_transfer,PAMAP2_to_MHEALTH,dev_ce,label-free,60,-4833.08,random,0.01,4.13988,5.74331
+dsan,per_transfer,PAMAP2_to_RealWorld,dev_ce,label-free,1,-28.7917,adatime_hparams,0.001,1.87449,1.59
+dsan,per_transfer,RealWorld_to_MHEALTH,dev_ce,label-free,91,-83.9964,random,0.0005,9.83897,8.65533
+dsan,per_transfer,RealWorld_to_PAMAP2,dev_ce,label-free,13,-438.289,random,0.005,5.48964,3.25062
+dsan,group,all,fst_ce,few-shot,6,1.61992,random,0.001,5.4237,9.32278
+dsan,per_transfer,MHEALTH_to_PAMAP2,fst_ce,few-shot,6,1.56211,random,0.001,5.4237,9.32278
+dsan,per_transfer,MHEALTH_to_RealWorld,fst_ce,few-shot,94,0.769434,random,0.01,8.6519,5.17667
+dsan,per_transfer,PAMAP2_to_MHEALTH,fst_ce,few-shot,96,1.64304,random,0.005,0.112851,1.52436
+dsan,per_transfer,PAMAP2_to_RealWorld,fst_ce,few-shot,69,0.730796,random,0.01,3.48826,1.67274
+dsan,per_transfer,RealWorld_to_MHEALTH,fst_ce,few-shot,83,1.08574,random,0.01,9.76552,3.28494
+dsan,per_transfer,RealWorld_to_PAMAP2,fst_ce,few-shot,0,0.748828,stage2,0.0003,1.87449,1.59
+dsan,group,all,fst_macro_f1,few-shot,94,0.472003,random,0.01,8.6519,5.17667
+dsan,per_transfer,MHEALTH_to_PAMAP2,fst_macro_f1,few-shot,98,0.580952,random,0.01,4.91867,3.85212
+dsan,per_transfer,MHEALTH_to_RealWorld,fst_macro_f1,few-shot,94,0.746407,random,0.01,8.6519,5.17667
+dsan,per_transfer,PAMAP2_to_MHEALTH,fst_macro_f1,few-shot,40,0.50098,random,0.01,6.1064,2.98991
+dsan,per_transfer,PAMAP2_to_RealWorld,fst_macro_f1,few-shot,69,0.843232,random,0.01,3.48826,1.67274
+dsan,per_transfer,RealWorld_to_MHEALTH,fst_macro_f1,few-shot,83,0.637179,random,0.01,9.76552,3.28494
+dsan,per_transfer,RealWorld_to_PAMAP2,fst_macro_f1,few-shot,44,0.731562,random,0.001,5.61923,4.10419
+dsan,group,all,oracle,oracle (upper bound),94,0.494217,random,0.01,8.6519,5.17667
+dsan,per_transfer,MHEALTH_to_PAMAP2,oracle,oracle (upper bound),49,0.529943,random,0.005,8.42976,6.23328
+dsan,per_transfer,MHEALTH_to_RealWorld,oracle,oracle (upper bound),94,0.688044,random,0.01,8.6519,5.17667
+dsan,per_transfer,PAMAP2_to_MHEALTH,oracle,oracle (upper bound),0,0.449655,stage2,0.0003,1.87449,1.59
+dsan,per_transfer,PAMAP2_to_RealWorld,oracle,oracle (upper bound),76,0.75476,random,0.005,8.34305,0.924563
+dsan,per_transfer,RealWorld_to_MHEALTH,oracle,oracle (upper bound),83,0.676655,random,0.01,9.76552,3.28494
+dsan,per_transfer,RealWorld_to_PAMAP2,oracle,oracle (upper bound),23,0.832332,random,0.0005,8.83217,5.61331
+dsan,fixed,all,combination_0,reference,0,,stage2,0.0003,1.87449,1.59
+dsan,fixed,all,combination_1,reference,1,,adatime_hparams,0.001,1.87449,1.59

@@ -1,0 +1,253 @@
+method,selection,criterion,kind,combination,learning_rate,source_ce_weight,alignment_weight,transfer,target_test_weighted_f1,target_test_macro_f1,target_val_weighted_f1,source_test_weighted_f1,collapsed
+deep_coral,group,src_ce,label-free,48,0.01,0.532042,3.01183,MHEALTH_to_PAMAP2,0.167414,0.139111,0.215431,0.927516,False
+deep_coral,group,src_ce,label-free,48,0.01,0.532042,3.01183,MHEALTH_to_RealWorld,0.120446,0.119852,0.162484,0.887302,False
+deep_coral,group,src_ce,label-free,48,0.01,0.532042,3.01183,PAMAP2_to_MHEALTH,0.14604,0.153684,0.242305,0.97357,False
+deep_coral,group,src_ce,label-free,48,0.01,0.532042,3.01183,PAMAP2_to_RealWorld,0.380736,0.369539,0.497088,0.966787,False
+deep_coral,group,src_ce,label-free,48,0.01,0.532042,3.01183,RealWorld_to_MHEALTH,0.268594,0.227199,0.21187,0.852069,False
+deep_coral,group,src_ce,label-free,48,0.01,0.532042,3.01183,RealWorld_to_PAMAP2,0.491609,0.388437,0.592729,0.944593,False
+deep_coral,per_transfer,src_ce,label-free,71,0.005,5.8469,0.581228,MHEALTH_to_PAMAP2,0.262669,0.24206,0.143228,0.820182,False
+deep_coral,per_transfer,src_ce,label-free,20,0.01,6.44658,9.84688,MHEALTH_to_RealWorld,0.162257,0.171284,0.125665,0.942857,False
+deep_coral,per_transfer,src_ce,label-free,74,0.005,2.0313,3.04581,PAMAP2_to_MHEALTH,0.170904,0.102542,0.0714286,0.968044,False
+deep_coral,per_transfer,src_ce,label-free,19,0.005,4.65192,6.48205,PAMAP2_to_RealWorld,0.422207,0.410102,0.476805,0.955472,False
+deep_coral,per_transfer,src_ce,label-free,56,0.005,0.115939,4.35132,RealWorld_to_MHEALTH,0.348393,0.283227,0.34127,0.861159,False
+deep_coral,per_transfer,src_ce,label-free,46,0.01,2.65585,8.16553,RealWorld_to_PAMAP2,0.472156,0.374336,0.457304,0.862525,False
+deep_coral,group,src_macro_f1,label-free,20,0.01,6.44658,9.84688,MHEALTH_to_PAMAP2,0.168377,0.166554,0.156255,0.997151,False
+deep_coral,group,src_macro_f1,label-free,20,0.01,6.44658,9.84688,MHEALTH_to_RealWorld,0.162257,0.171284,0.125665,0.942857,False
+deep_coral,group,src_macro_f1,label-free,20,0.01,6.44658,9.84688,PAMAP2_to_MHEALTH,0.0514307,0.0572097,0.0928571,0.942841,False
+deep_coral,group,src_macro_f1,label-free,20,0.01,6.44658,9.84688,PAMAP2_to_RealWorld,0.293816,0.292018,0.393902,0.889302,False
+deep_coral,group,src_macro_f1,label-free,20,0.01,6.44658,9.84688,RealWorld_to_MHEALTH,0.276479,0.23866,0.328996,0.860689,False
+deep_coral,group,src_macro_f1,label-free,20,0.01,6.44658,9.84688,RealWorld_to_PAMAP2,0.417223,0.331014,0.58898,0.882283,False
+deep_coral,per_transfer,src_macro_f1,label-free,71,0.005,5.8469,0.581228,MHEALTH_to_PAMAP2,0.262669,0.24206,0.143228,0.820182,False
+deep_coral,per_transfer,src_macro_f1,label-free,20,0.01,6.44658,9.84688,MHEALTH_to_RealWorld,0.162257,0.171284,0.125665,0.942857,False
+deep_coral,per_transfer,src_macro_f1,label-free,11,0.005,7.79043,5.49262,PAMAP2_to_MHEALTH,0.111819,0.0670913,0.0713907,0.962627,False
+deep_coral,per_transfer,src_macro_f1,label-free,21,0.005,5.37382,3.62971,PAMAP2_to_RealWorld,0.462402,0.455094,0.366945,0.923683,False
+deep_coral,per_transfer,src_macro_f1,label-free,78,0.005,6.70279,4.64601,RealWorld_to_MHEALTH,0.382126,0.295942,0.423622,0.792476,False
+deep_coral,per_transfer,src_macro_f1,label-free,60,0.005,0.60964,6.85051,RealWorld_to_PAMAP2,0.46342,0.367342,0.411086,0.88182,False
+deep_coral,group,dev_ce,label-free,73,0.001,3.94592,0.401123,MHEALTH_to_PAMAP2,0.13617,0.153705,0.247041,0.820182,False
+deep_coral,group,dev_ce,label-free,73,0.001,3.94592,0.401123,MHEALTH_to_RealWorld,0.180875,0.170521,0.175119,0.885921,False
+deep_coral,group,dev_ce,label-free,73,0.001,3.94592,0.401123,PAMAP2_to_MHEALTH,0.18769,0.112614,0.252574,0.852605,False
+deep_coral,group,dev_ce,label-free,73,0.001,3.94592,0.401123,PAMAP2_to_RealWorld,0.355532,0.338412,0.496532,0.960293,False
+deep_coral,group,dev_ce,label-free,73,0.001,3.94592,0.401123,RealWorld_to_MHEALTH,0.480903,0.39375,0.326339,0.732799,False
+deep_coral,group,dev_ce,label-free,73,0.001,3.94592,0.401123,RealWorld_to_PAMAP2,0.456012,0.398668,0.620595,0.853235,False
+deep_coral,per_transfer,dev_ce,label-free,6,0.001,4.79049,1.25985,MHEALTH_to_PAMAP2,0.0214049,0.0553468,0.157334,0.870563,False
+deep_coral,per_transfer,dev_ce,label-free,96,0.001,7.34694,1.17577,MHEALTH_to_RealWorld,0.269407,0.264115,0.338173,0.848791,False
+deep_coral,per_transfer,dev_ce,label-free,74,0.005,2.0313,3.04581,PAMAP2_to_MHEALTH,0.170904,0.102542,0.0714286,0.968044,False
+deep_coral,per_transfer,dev_ce,label-free,65,0.0005,0.506864,9.1536,PAMAP2_to_RealWorld,0.332289,0.324173,0.329252,0.96025,False
+deep_coral,per_transfer,dev_ce,label-free,4,0.01,4.04079,0.25679,RealWorld_to_MHEALTH,0.343312,0.29144,0.461997,0.805758,False
+deep_coral,per_transfer,dev_ce,label-free,73,0.001,3.94592,0.401123,RealWorld_to_PAMAP2,0.456012,0.398668,0.620595,0.853235,False
+deep_coral,group,fst_ce,few-shot,3,0.001,0.163256,5.54789,MHEALTH_to_PAMAP2,0.135358,0.120917,0.213401,0.869164,False
+deep_coral,group,fst_ce,few-shot,3,0.001,0.163256,5.54789,MHEALTH_to_RealWorld,0.127318,0.124134,0.203551,0.887302,False
+deep_coral,group,fst_ce,few-shot,3,0.001,0.163256,5.54789,PAMAP2_to_MHEALTH,0.13739,0.0967196,0.482433,0.973417,False
+deep_coral,group,fst_ce,few-shot,3,0.001,0.163256,5.54789,PAMAP2_to_RealWorld,0.409057,0.395669,0.437094,0.972599,False
+deep_coral,group,fst_ce,few-shot,3,0.001,0.163256,5.54789,RealWorld_to_MHEALTH,0.359852,0.282917,0.311779,0.808326,False
+deep_coral,group,fst_ce,few-shot,3,0.001,0.163256,5.54789,RealWorld_to_PAMAP2,0.516873,0.456562,0.446001,0.823294,False
+deep_coral,per_transfer,fst_ce,few-shot,42,0.005,0.451496,1.4152,MHEALTH_to_PAMAP2,0.0374485,0.0499484,0.288684,0.888889,False
+deep_coral,per_transfer,fst_ce,few-shot,3,0.001,0.163256,5.54789,MHEALTH_to_RealWorld,0.127318,0.124134,0.203551,0.887302,False
+deep_coral,per_transfer,fst_ce,few-shot,3,0.001,0.163256,5.54789,PAMAP2_to_MHEALTH,0.13739,0.0967196,0.482433,0.973417,False
+deep_coral,per_transfer,fst_ce,few-shot,48,0.01,0.532042,3.01183,PAMAP2_to_RealWorld,0.380736,0.369539,0.497088,0.966787,False
+deep_coral,per_transfer,fst_ce,few-shot,74,0.005,2.0313,3.04581,RealWorld_to_MHEALTH,0.523067,0.485775,0.467005,0.860702,False
+deep_coral,per_transfer,fst_ce,few-shot,26,0.01,5.53941,6.49427,RealWorld_to_PAMAP2,0.551132,0.441345,0.584996,0.880081,False
+deep_coral,group,fst_macro_f1,few-shot,36,0.01,1.88888,4.28492,MHEALTH_to_PAMAP2,0.340691,0.258358,0.265995,0.887302,False
+deep_coral,group,fst_macro_f1,few-shot,36,0.01,1.88888,4.28492,MHEALTH_to_RealWorld,0.147872,0.153725,0.288178,0.916214,False
+deep_coral,group,fst_macro_f1,few-shot,36,0.01,1.88888,4.28492,PAMAP2_to_MHEALTH,0.0553191,0.066383,0.264241,0.945229,False
+deep_coral,group,fst_macro_f1,few-shot,36,0.01,1.88888,4.28492,PAMAP2_to_RealWorld,0.462101,0.45184,0.397334,0.974207,False
+deep_coral,group,fst_macro_f1,few-shot,36,0.01,1.88888,4.28492,RealWorld_to_MHEALTH,0.452267,0.390011,0.423865,0.85601,False
+deep_coral,group,fst_macro_f1,few-shot,36,0.01,1.88888,4.28492,RealWorld_to_PAMAP2,0.480925,0.384485,0.583867,0.86115,False
+deep_coral,per_transfer,fst_macro_f1,few-shot,17,0.001,1.80247,1.54074,MHEALTH_to_PAMAP2,0.303206,0.317817,0.426579,0.875,False
+deep_coral,per_transfer,fst_macro_f1,few-shot,96,0.001,7.34694,1.17577,MHEALTH_to_RealWorld,0.269407,0.264115,0.338173,0.848791,False
+deep_coral,per_transfer,fst_macro_f1,few-shot,3,0.001,0.163256,5.54789,PAMAP2_to_MHEALTH,0.13739,0.0967196,0.482433,0.973417,False
+deep_coral,per_transfer,fst_macro_f1,few-shot,97,0.001,2.49094,8.35975,PAMAP2_to_RealWorld,0.501324,0.487186,0.513959,0.974114,False
+deep_coral,per_transfer,fst_macro_f1,few-shot,55,0.0005,2.13299,0.698974,RealWorld_to_MHEALTH,0.373274,0.279285,0.54945,0.690413,False
+deep_coral,per_transfer,fst_macro_f1,few-shot,43,0.005,3.42729,6.71872,RealWorld_to_PAMAP2,0.524248,0.481828,0.742937,0.851395,False
+deep_coral,group,oracle,oracle (upper bound),36,0.01,1.88888,4.28492,MHEALTH_to_PAMAP2,0.340691,0.258358,0.265995,0.887302,False
+deep_coral,group,oracle,oracle (upper bound),36,0.01,1.88888,4.28492,MHEALTH_to_RealWorld,0.147872,0.153725,0.288178,0.916214,False
+deep_coral,group,oracle,oracle (upper bound),36,0.01,1.88888,4.28492,PAMAP2_to_MHEALTH,0.0553191,0.066383,0.264241,0.945229,False
+deep_coral,group,oracle,oracle (upper bound),36,0.01,1.88888,4.28492,PAMAP2_to_RealWorld,0.462101,0.45184,0.397334,0.974207,False
+deep_coral,group,oracle,oracle (upper bound),36,0.01,1.88888,4.28492,RealWorld_to_MHEALTH,0.452267,0.390011,0.423865,0.85601,False
+deep_coral,group,oracle,oracle (upper bound),36,0.01,1.88888,4.28492,RealWorld_to_PAMAP2,0.480925,0.384485,0.583867,0.86115,False
+deep_coral,per_transfer,oracle,oracle (upper bound),17,0.001,1.80247,1.54074,MHEALTH_to_PAMAP2,0.303206,0.317817,0.426579,0.875,False
+deep_coral,per_transfer,oracle,oracle (upper bound),80,0.005,8.43619,2.5297,MHEALTH_to_RealWorld,0.160223,0.15639,0.342858,0.820032,False
+deep_coral,per_transfer,oracle,oracle (upper bound),3,0.001,0.163256,5.54789,PAMAP2_to_MHEALTH,0.13739,0.0967196,0.482433,0.973417,False
+deep_coral,per_transfer,oracle,oracle (upper bound),5,0.0005,2.51315,9.46986,PAMAP2_to_RealWorld,0.373806,0.355789,0.576197,0.884896,False
+deep_coral,per_transfer,oracle,oracle (upper bound),55,0.0005,2.13299,0.698974,RealWorld_to_MHEALTH,0.373274,0.279285,0.54945,0.690413,False
+deep_coral,per_transfer,oracle,oracle (upper bound),43,0.005,3.42729,6.71872,RealWorld_to_PAMAP2,0.524248,0.481828,0.742937,0.851395,False
+deep_coral,fixed,combination_0,reference,0,0.0003,0.101321,4.23035,MHEALTH_to_PAMAP2,0.040565,0.0550995,0.176195,0.802752,False
+deep_coral,fixed,combination_0,reference,0,0.0003,0.101321,4.23035,MHEALTH_to_RealWorld,0.084594,0.0860889,0.106114,0.81271,False
+deep_coral,fixed,combination_0,reference,0,0.0003,0.101321,4.23035,PAMAP2_to_MHEALTH,0.196078,0.117647,0.331759,0.968494,False
+deep_coral,fixed,combination_0,reference,0,0.0003,0.101321,4.23035,PAMAP2_to_RealWorld,0.383538,0.365804,0.409955,0.950387,False
+deep_coral,fixed,combination_0,reference,0,0.0003,0.101321,4.23035,RealWorld_to_MHEALTH,0.272727,0.163636,0.495464,0.891556,False
+deep_coral,fixed,combination_0,reference,0,0.0003,0.101321,4.23035,RealWorld_to_PAMAP2,0.517305,0.451328,0.494674,0.809526,False
+deep_coral,fixed,combination_1,reference,1,0.0005,0.101321,4.23035,MHEALTH_to_PAMAP2,0.0566705,0.0784465,0.233585,0.919108,False
+deep_coral,fixed,combination_1,reference,1,0.0005,0.101321,4.23035,MHEALTH_to_RealWorld,0.138477,0.140353,0.1193,0.864959,False
+deep_coral,fixed,combination_1,reference,1,0.0005,0.101321,4.23035,PAMAP2_to_MHEALTH,0.235241,0.159895,0.289753,0.970806,False
+deep_coral,fixed,combination_1,reference,1,0.0005,0.101321,4.23035,PAMAP2_to_RealWorld,0.331303,0.317877,0.372338,0.974133,False
+deep_coral,fixed,combination_1,reference,1,0.0005,0.101321,4.23035,RealWorld_to_MHEALTH,0.254902,0.152941,0.376034,0.760082,False
+deep_coral,fixed,combination_1,reference,1,0.0005,0.101321,4.23035,RealWorld_to_PAMAP2,0.504955,0.437809,0.444712,0.818607,False
+dann,group,src_ce,label-free,28,0.01,6.38665,1.01067,MHEALTH_to_PAMAP2,0.0211086,0.0557118,0.230302,0.92332,False
+dann,group,src_ce,label-free,28,0.01,6.38665,1.01067,MHEALTH_to_RealWorld,0.236017,0.220612,0.366452,0.862045,False
+dann,group,src_ce,label-free,28,0.01,6.38665,1.01067,PAMAP2_to_MHEALTH,0,0,0.194444,0.966348,False
+dann,group,src_ce,label-free,28,0.01,6.38665,1.01067,PAMAP2_to_RealWorld,0.444275,0.443997,0.565657,0.968639,False
+dann,group,src_ce,label-free,28,0.01,6.38665,1.01067,RealWorld_to_MHEALTH,0.278922,0.216877,0.299194,0.794842,False
+dann,group,src_ce,label-free,28,0.01,6.38665,1.01067,RealWorld_to_PAMAP2,0.540514,0.431704,0.648521,0.820235,False
+dann,per_transfer,src_ce,label-free,64,0.0005,0.749444,6.16682,MHEALTH_to_PAMAP2,0.34619,0.353498,0.418712,0.942857,False
+dann,per_transfer,src_ce,label-free,83,0.01,1.45025,5.05882,MHEALTH_to_RealWorld,0.256736,0.246294,0.488704,0.820313,False
+dann,per_transfer,src_ce,label-free,10,0.005,1.28428,3.17794,PAMAP2_to_MHEALTH,0,0,0.187525,0.963893,False
+dann,per_transfer,src_ce,label-free,37,0.005,9.20681,5.48123,PAMAP2_to_RealWorld,0.715127,0.701379,0.685619,0.960407,False
+dann,per_transfer,src_ce,label-free,65,0.005,0.380723,9.45624,RealWorld_to_MHEALTH,0.166396,0.134199,0.428986,0.914143,False
+dann,per_transfer,src_ce,label-free,16,0.001,0.824438,3.57253,RealWorld_to_PAMAP2,0.57489,0.490048,0.569232,0.817886,False
+dann,group,src_macro_f1,label-free,28,0.01,6.38665,1.01067,MHEALTH_to_PAMAP2,0.0211086,0.0557118,0.230302,0.92332,False
+dann,group,src_macro_f1,label-free,28,0.01,6.38665,1.01067,MHEALTH_to_RealWorld,0.236017,0.220612,0.366452,0.862045,False
+dann,group,src_macro_f1,label-free,28,0.01,6.38665,1.01067,PAMAP2_to_MHEALTH,0,0,0.194444,0.966348,False
+dann,group,src_macro_f1,label-free,28,0.01,6.38665,1.01067,PAMAP2_to_RealWorld,0.444275,0.443997,0.565657,0.968639,False
+dann,group,src_macro_f1,label-free,28,0.01,6.38665,1.01067,RealWorld_to_MHEALTH,0.278922,0.216877,0.299194,0.794842,False
+dann,group,src_macro_f1,label-free,28,0.01,6.38665,1.01067,RealWorld_to_PAMAP2,0.540514,0.431704,0.648521,0.820235,False
+dann,per_transfer,src_macro_f1,label-free,98,0.01,4.04332,6.78794,MHEALTH_to_PAMAP2,0.126266,0.149642,0.302355,0.881789,False
+dann,per_transfer,src_macro_f1,label-free,60,0.005,3.08199,1.74518,MHEALTH_to_RealWorld,0.207224,0.194254,0.392466,0.978593,False
+dann,per_transfer,src_macro_f1,label-free,85,0.005,7.54083,7.19691,PAMAP2_to_MHEALTH,0.0768989,0.0922787,0.287796,0.856084,False
+dann,per_transfer,src_macro_f1,label-free,37,0.005,9.20681,5.48123,PAMAP2_to_RealWorld,0.715127,0.701379,0.685619,0.960407,False
+dann,per_transfer,src_macro_f1,label-free,47,0.005,7.2967,5.67952,RealWorld_to_MHEALTH,0.486036,0.463482,0.359639,0.728531,False
+dann,per_transfer,src_macro_f1,label-free,14,0.01,7.83789,7.8845,RealWorld_to_PAMAP2,0.502735,0.403707,0.556297,0.863258,False
+dann,group,dev_ce,label-free,33,0.001,2.33195,0.636843,MHEALTH_to_PAMAP2,0.0506372,0.0722311,0.271677,0.742176,False
+dann,group,dev_ce,label-free,33,0.001,2.33195,0.636843,MHEALTH_to_RealWorld,0.358179,0.358833,0.236512,0.938672,False
+dann,group,dev_ce,label-free,33,0.001,2.33195,0.636843,PAMAP2_to_MHEALTH,0.0543933,0.065272,0.147518,0.967326,False
+dann,group,dev_ce,label-free,33,0.001,2.33195,0.636843,PAMAP2_to_RealWorld,0.720586,0.710706,0.551799,0.967964,False
+dann,group,dev_ce,label-free,33,0.001,2.33195,0.636843,RealWorld_to_MHEALTH,0.269993,0.217383,0.493133,0.738866,False
+dann,group,dev_ce,label-free,33,0.001,2.33195,0.636843,RealWorld_to_PAMAP2,0.564518,0.503422,0.586732,0.836068,False
+dann,per_transfer,dev_ce,label-free,93,0.0005,0.665733,3.96374,MHEALTH_to_PAMAP2,0.0281858,0.0415645,0.271554,0.940067,False
+dann,per_transfer,dev_ce,label-free,7,0.0005,4.37722,2.46616,MHEALTH_to_RealWorld,0.215051,0.202654,0.277003,0.938721,False
+dann,per_transfer,dev_ce,label-free,13,0.005,3.23314,9.06653,PAMAP2_to_MHEALTH,0.0954295,0.112813,0.222222,0.942342,False
+dann,per_transfer,dev_ce,label-free,33,0.001,2.33195,0.636843,PAMAP2_to_RealWorld,0.720586,0.710706,0.551799,0.967964,False
+dann,per_transfer,dev_ce,label-free,76,0.001,8.86255,4.89586,RealWorld_to_MHEALTH,0.296092,0.281443,0.360487,0.782738,False
+dann,per_transfer,dev_ce,label-free,12,0.0005,9.34861,9.86002,RealWorld_to_PAMAP2,0.537987,0.469565,0.552693,0.799695,False
+dann,group,fst_ce,few-shot,65,0.005,0.380723,9.45624,MHEALTH_to_PAMAP2,0.416858,0.381315,0.505466,0.877454,False
+dann,group,fst_ce,few-shot,65,0.005,0.380723,9.45624,MHEALTH_to_RealWorld,0.286198,0.273408,0.450809,0.756806,False
+dann,group,fst_ce,few-shot,65,0.005,0.380723,9.45624,PAMAP2_to_MHEALTH,0.0416667,0.05,0,0.948313,False
+dann,group,fst_ce,few-shot,65,0.005,0.380723,9.45624,PAMAP2_to_RealWorld,0.739436,0.736488,0.75178,0.9488,False
+dann,group,fst_ce,few-shot,65,0.005,0.380723,9.45624,RealWorld_to_MHEALTH,0.166396,0.134199,0.428986,0.914143,False
+dann,group,fst_ce,few-shot,65,0.005,0.380723,9.45624,RealWorld_to_PAMAP2,0.501457,0.470389,0.683323,0.857142,False
+dann,per_transfer,fst_ce,few-shot,23,0.0005,0.416459,8.02265,MHEALTH_to_PAMAP2,0.226962,0.195466,0.450012,0.869599,False
+dann,per_transfer,fst_ce,few-shot,12,0.0005,9.34861,9.86002,MHEALTH_to_RealWorld,0.173733,0.158669,0.392446,0.821429,False
+dann,per_transfer,fst_ce,few-shot,99,0.005,0.46042,5.79407,PAMAP2_to_MHEALTH,0.165601,0.172694,0.254418,0.959572,False
+dann,per_transfer,fst_ce,few-shot,65,0.005,0.380723,9.45624,PAMAP2_to_RealWorld,0.739436,0.736488,0.75178,0.9488,False
+dann,per_transfer,fst_ce,few-shot,14,0.01,7.83789,7.8845,RealWorld_to_MHEALTH,0.530306,0.503796,0.600571,0.761485,False
+dann,per_transfer,fst_ce,few-shot,99,0.005,0.46042,5.79407,RealWorld_to_PAMAP2,0.650935,0.603434,0.753331,0.823979,False
+dann,group,fst_macro_f1,few-shot,65,0.005,0.380723,9.45624,MHEALTH_to_PAMAP2,0.416858,0.381315,0.505466,0.877454,False
+dann,group,fst_macro_f1,few-shot,65,0.005,0.380723,9.45624,MHEALTH_to_RealWorld,0.286198,0.273408,0.450809,0.756806,False
+dann,group,fst_macro_f1,few-shot,65,0.005,0.380723,9.45624,PAMAP2_to_MHEALTH,0.0416667,0.05,0,0.948313,False
+dann,group,fst_macro_f1,few-shot,65,0.005,0.380723,9.45624,PAMAP2_to_RealWorld,0.739436,0.736488,0.75178,0.9488,False
+dann,group,fst_macro_f1,few-shot,65,0.005,0.380723,9.45624,RealWorld_to_MHEALTH,0.166396,0.134199,0.428986,0.914143,False
+dann,group,fst_macro_f1,few-shot,65,0.005,0.380723,9.45624,RealWorld_to_PAMAP2,0.501457,0.470389,0.683323,0.857142,False
+dann,per_transfer,fst_macro_f1,few-shot,29,0.001,8.53074,8.81191,MHEALTH_to_PAMAP2,0.313282,0.291626,0.478037,0.828746,False
+dann,per_transfer,fst_macro_f1,few-shot,5,0.001,3.12417,8.8506,MHEALTH_to_RealWorld,0.316048,0.301698,0.602018,0.851353,False
+dann,per_transfer,fst_macro_f1,few-shot,97,0.01,6.89169,7.9532,PAMAP2_to_MHEALTH,0.230995,0.205122,0.416667,0.96932,False
+dann,per_transfer,fst_macro_f1,few-shot,65,0.005,0.380723,9.45624,PAMAP2_to_RealWorld,0.739436,0.736488,0.75178,0.9488,False
+dann,per_transfer,fst_macro_f1,few-shot,56,0.0005,7.80059,0.580229,RealWorld_to_MHEALTH,0.591835,0.558879,0.598485,0.819179,False
+dann,per_transfer,fst_macro_f1,few-shot,7,0.0005,4.37722,2.46616,RealWorld_to_PAMAP2,0.56228,0.496374,0.707373,0.802028,False
+dann,group,oracle,oracle (upper bound),9,0.005,6.16873,3.45151,MHEALTH_to_PAMAP2,0.116277,0.113135,0.420504,0.868074,False
+dann,group,oracle,oracle (upper bound),9,0.005,6.16873,3.45151,MHEALTH_to_RealWorld,0.131571,0.119169,0.50833,0.887302,False
+dann,group,oracle,oracle (upper bound),9,0.005,6.16873,3.45151,PAMAP2_to_MHEALTH,0.287442,0.221037,0.338486,0.942408,False
+dann,group,oracle,oracle (upper bound),9,0.005,6.16873,3.45151,PAMAP2_to_RealWorld,0.626109,0.641768,0.659406,0.960361,False
+dann,group,oracle,oracle (upper bound),9,0.005,6.16873,3.45151,RealWorld_to_MHEALTH,0.486756,0.483678,0.378537,0.815506,False
+dann,group,oracle,oracle (upper bound),9,0.005,6.16873,3.45151,RealWorld_to_PAMAP2,0.526165,0.45572,0.575217,0.814249,False
+dann,per_transfer,oracle,oracle (upper bound),65,0.005,0.380723,9.45624,MHEALTH_to_PAMAP2,0.416858,0.381315,0.505466,0.877454,False
+dann,per_transfer,oracle,oracle (upper bound),5,0.001,3.12417,8.8506,MHEALTH_to_RealWorld,0.316048,0.301698,0.602018,0.851353,False
+dann,per_transfer,oracle,oracle (upper bound),25,0.0005,5.09799,1.06275,PAMAP2_to_MHEALTH,0.274035,0.209148,0.470899,0.86022,False
+dann,per_transfer,oracle,oracle (upper bound),65,0.005,0.380723,9.45624,PAMAP2_to_RealWorld,0.739436,0.736488,0.75178,0.9488,False
+dann,per_transfer,oracle,oracle (upper bound),14,0.01,7.83789,7.8845,RealWorld_to_MHEALTH,0.530306,0.503796,0.600571,0.761485,False
+dann,per_transfer,oracle,oracle (upper bound),99,0.005,0.46042,5.79407,RealWorld_to_PAMAP2,0.650935,0.603434,0.753331,0.823979,False
+dann,fixed,combination_0,reference,0,0.0003,5.13901,2.94373,MHEALTH_to_PAMAP2,0.096196,0.11876,0.208331,0.888904,False
+dann,fixed,combination_0,reference,0,0.0003,5.13901,2.94373,MHEALTH_to_RealWorld,0.357665,0.34133,0.384224,0.887302,False
+dann,fixed,combination_0,reference,0,0.0003,5.13901,2.94373,PAMAP2_to_MHEALTH,0.312254,0.26513,0.352235,0.857308,False
+dann,fixed,combination_0,reference,0,0.0003,5.13901,2.94373,PAMAP2_to_RealWorld,0.678222,0.663249,0.594707,0.85866,False
+dann,fixed,combination_0,reference,0,0.0003,5.13901,2.94373,RealWorld_to_MHEALTH,0.373533,0.383209,0.338004,0.848746,False
+dann,fixed,combination_0,reference,0,0.0003,5.13901,2.94373,RealWorld_to_PAMAP2,0.605633,0.528934,0.569324,0.815658,False
+dann,fixed,combination_1,reference,1,0.001,5.13901,2.94373,MHEALTH_to_PAMAP2,0.0501916,0.0707352,0.333252,0.787938,False
+dann,fixed,combination_1,reference,1,0.001,5.13901,2.94373,MHEALTH_to_RealWorld,0.419647,0.408562,0.44335,0.891119,False
+dann,fixed,combination_1,reference,1,0.001,5.13901,2.94373,PAMAP2_to_MHEALTH,0.0851587,0.0894244,0.0616114,0.819922,False
+dann,fixed,combination_1,reference,1,0.001,5.13901,2.94373,PAMAP2_to_RealWorld,0.643713,0.664363,0.508149,0.957399,False
+dann,fixed,combination_1,reference,1,0.001,5.13901,2.94373,RealWorld_to_MHEALTH,0.47381,0.448571,0.406481,0.836855,False
+dann,fixed,combination_1,reference,1,0.001,5.13901,2.94373,RealWorld_to_PAMAP2,0.639464,0.577983,0.552178,0.844599,False
+dsan,group,src_ce,label-free,83,0.01,9.76552,3.28494,MHEALTH_to_PAMAP2,0.327864,0.264395,0.314692,0.942857,False
+dsan,group,src_ce,label-free,83,0.01,9.76552,3.28494,MHEALTH_to_RealWorld,0.41355,0.39125,0.228924,0.875,False
+dsan,group,src_ce,label-free,83,0.01,9.76552,3.28494,PAMAP2_to_MHEALTH,0.0335917,0.0403101,0.103175,0.836078,False
+dsan,group,src_ce,label-free,83,0.01,9.76552,3.28494,PAMAP2_to_RealWorld,0.686349,0.665533,0.682975,0.965208,False
+dsan,group,src_ce,label-free,83,0.01,9.76552,3.28494,RealWorld_to_MHEALTH,0.38376,0.332606,0.676655,0.870215,False
+dsan,group,src_ce,label-free,83,0.01,9.76552,3.28494,RealWorld_to_PAMAP2,0.557521,0.461893,0.389831,0.878089,False
+dsan,per_transfer,src_ce,label-free,78,0.001,3.11229,4.68032,MHEALTH_to_PAMAP2,0.175455,0.122809,0.187748,0.805558,False
+dsan,per_transfer,src_ce,label-free,55,0.01,7.21197,0.849412,MHEALTH_to_RealWorld,0.191796,0.182277,0.265299,0.812823,False
+dsan,per_transfer,src_ce,label-free,2,0.001,5.16397,2.68623,PAMAP2_to_MHEALTH,0.0913251,0.10959,0.164062,0.901239,False
+dsan,per_transfer,src_ce,label-free,72,0.01,8.02773,3.71108,PAMAP2_to_RealWorld,0.660835,0.638655,0.645494,0.971437,False
+dsan,per_transfer,src_ce,label-free,40,0.01,6.1064,2.98991,RealWorld_to_MHEALTH,0.37398,0.366064,0.437814,0.840721,False
+dsan,per_transfer,src_ce,label-free,69,0.01,3.48826,1.67274,RealWorld_to_PAMAP2,0.599545,0.490084,0.584116,0.907996,False
+dsan,group,src_macro_f1,label-free,72,0.01,8.02773,3.71108,MHEALTH_to_PAMAP2,0.0873143,0.0903955,0.394375,0.862278,False
+dsan,group,src_macro_f1,label-free,72,0.01,8.02773,3.71108,MHEALTH_to_RealWorld,0.373388,0.362849,0.241201,0.813492,False
+dsan,group,src_macro_f1,label-free,72,0.01,8.02773,3.71108,PAMAP2_to_MHEALTH,0.268645,0.192894,0.352009,0.825955,False
+dsan,group,src_macro_f1,label-free,72,0.01,8.02773,3.71108,PAMAP2_to_RealWorld,0.660835,0.638655,0.645494,0.971437,False
+dsan,group,src_macro_f1,label-free,72,0.01,8.02773,3.71108,RealWorld_to_MHEALTH,0.438443,0.376399,0.631402,0.865319,False
+dsan,group,src_macro_f1,label-free,72,0.01,8.02773,3.71108,RealWorld_to_PAMAP2,0.889415,0.744934,0.556654,0.866323,False
+dsan,per_transfer,src_macro_f1,label-free,94,0.01,8.6519,5.17667,MHEALTH_to_PAMAP2,0.49088,0.456898,0.372306,0.846318,False
+dsan,per_transfer,src_macro_f1,label-free,70,0.01,5.14563,0.0279068,MHEALTH_to_RealWorld,0.161517,0.163822,0.111975,0.942857,False
+dsan,per_transfer,src_macro_f1,label-free,2,0.001,5.16397,2.68623,PAMAP2_to_MHEALTH,0.0913251,0.10959,0.164062,0.901239,False
+dsan,per_transfer,src_macro_f1,label-free,94,0.01,8.6519,5.17667,PAMAP2_to_RealWorld,0.626053,0.601892,0.654846,0.863999,False
+dsan,per_transfer,src_macro_f1,label-free,69,0.01,3.48826,1.67274,RealWorld_to_MHEALTH,0.214286,0.157143,0.354124,0.891,False
+dsan,per_transfer,src_macro_f1,label-free,69,0.01,3.48826,1.67274,RealWorld_to_PAMAP2,0.599545,0.490084,0.584116,0.907996,False
+dsan,group,dev_ce,label-free,60,0.01,4.13988,5.74331,MHEALTH_to_PAMAP2,0.00339777,0.0161507,0.0618468,0.166667,True
+dsan,group,dev_ce,label-free,60,0.01,4.13988,5.74331,MHEALTH_to_RealWorld,0.0828491,0.0735477,0.0888589,0.166667,True
+dsan,group,dev_ce,label-free,60,0.01,4.13988,5.74331,PAMAP2_to_MHEALTH,0.047619,0.0571429,0.047619,0.134588,True
+dsan,group,dev_ce,label-free,60,0.01,4.13988,5.74331,PAMAP2_to_RealWorld,0.075821,0.0706686,0.0638186,0.134588,True
+dsan,group,dev_ce,label-free,60,0.01,4.13988,5.74331,RealWorld_to_MHEALTH,0.166667,0.1,0.166667,0.0828491,True
+dsan,group,dev_ce,label-free,60,0.01,4.13988,5.74331,RealWorld_to_PAMAP2,0.00339777,0.0161507,0.0618468,0.0828491,True
+dsan,per_transfer,dev_ce,label-free,49,0.005,8.42976,6.23328,MHEALTH_to_PAMAP2,0.373002,0.337971,0.529943,0.890317,False
+dsan,per_transfer,dev_ce,label-free,68,0.005,3.8325,7.44418,MHEALTH_to_RealWorld,0.0828491,0.0735477,0.0888589,0.166667,True
+dsan,per_transfer,dev_ce,label-free,60,0.01,4.13988,5.74331,PAMAP2_to_MHEALTH,0.047619,0.0571429,0.047619,0.134588,True
+dsan,per_transfer,dev_ce,label-free,1,0.001,1.87449,1.59,PAMAP2_to_RealWorld,0.643757,0.628989,0.484695,0.900176,False
+dsan,per_transfer,dev_ce,label-free,91,0.0005,9.83897,8.65533,RealWorld_to_MHEALTH,0.320964,0.290659,0.304586,0.720542,False
+dsan,per_transfer,dev_ce,label-free,13,0.005,5.48964,3.25062,RealWorld_to_PAMAP2,0.702795,0.721814,0.715706,0.886382,False
+dsan,group,fst_ce,few-shot,6,0.001,5.4237,9.32278,MHEALTH_to_PAMAP2,0.136667,0.15345,0.107501,0.468074,False
+dsan,group,fst_ce,few-shot,6,0.001,5.4237,9.32278,MHEALTH_to_RealWorld,0.240158,0.216665,0.0988367,0.163032,True
+dsan,group,fst_ce,few-shot,6,0.001,5.4237,9.32278,PAMAP2_to_MHEALTH,0.047619,0.0571429,0.047619,0.134588,True
+dsan,group,fst_ce,few-shot,6,0.001,5.4237,9.32278,PAMAP2_to_RealWorld,0.075821,0.0706686,0.0638186,0.134588,True
+dsan,group,fst_ce,few-shot,6,0.001,5.4237,9.32278,RealWorld_to_MHEALTH,0.166667,0.1,0.166667,0.0828491,True
+dsan,group,fst_ce,few-shot,6,0.001,5.4237,9.32278,RealWorld_to_PAMAP2,0.0762761,0.0708598,0.0570434,0.0609039,True
+dsan,per_transfer,fst_ce,few-shot,6,0.001,5.4237,9.32278,MHEALTH_to_PAMAP2,0.136667,0.15345,0.107501,0.468074,False
+dsan,per_transfer,fst_ce,few-shot,94,0.01,8.6519,5.17667,MHEALTH_to_RealWorld,0.604573,0.591788,0.688044,0.888889,False
+dsan,per_transfer,fst_ce,few-shot,96,0.005,0.112851,1.52436,PAMAP2_to_MHEALTH,0.047619,0.0571429,0.047619,0.134588,True
+dsan,per_transfer,fst_ce,few-shot,69,0.01,3.48826,1.67274,PAMAP2_to_RealWorld,0.633505,0.614749,0.752494,0.968586,False
+dsan,per_transfer,fst_ce,few-shot,83,0.01,9.76552,3.28494,RealWorld_to_MHEALTH,0.38376,0.332606,0.676655,0.870215,False
+dsan,per_transfer,fst_ce,few-shot,0,0.0003,1.87449,1.59,RealWorld_to_PAMAP2,0.768522,0.701749,0.786819,0.8841,False
+dsan,group,fst_macro_f1,few-shot,94,0.01,8.6519,5.17667,MHEALTH_to_PAMAP2,0.49088,0.456898,0.372306,0.846318,False
+dsan,group,fst_macro_f1,few-shot,94,0.01,8.6519,5.17667,MHEALTH_to_RealWorld,0.604573,0.591788,0.688044,0.888889,False
+dsan,group,fst_macro_f1,few-shot,94,0.01,8.6519,5.17667,PAMAP2_to_MHEALTH,0.311508,0.240476,0.266667,0.967434,False
+dsan,group,fst_macro_f1,few-shot,94,0.01,8.6519,5.17667,PAMAP2_to_RealWorld,0.626053,0.601892,0.654846,0.863999,False
+dsan,group,fst_macro_f1,few-shot,94,0.01,8.6519,5.17667,RealWorld_to_MHEALTH,0.166667,0.1,0.166667,0.0828491,True
+dsan,group,fst_macro_f1,few-shot,94,0.01,8.6519,5.17667,RealWorld_to_PAMAP2,0.689344,0.717543,0.816771,0.889897,False
+dsan,per_transfer,fst_macro_f1,few-shot,98,0.01,4.91867,3.85212,MHEALTH_to_PAMAP2,0.532738,0.492594,0.517287,0.887302,False
+dsan,per_transfer,fst_macro_f1,few-shot,94,0.01,8.6519,5.17667,MHEALTH_to_RealWorld,0.604573,0.591788,0.688044,0.888889,False
+dsan,per_transfer,fst_macro_f1,few-shot,40,0.01,6.1064,2.98991,PAMAP2_to_MHEALTH,0.4205,0.383172,0.357282,0.848062,False
+dsan,per_transfer,fst_macro_f1,few-shot,69,0.01,3.48826,1.67274,PAMAP2_to_RealWorld,0.633505,0.614749,0.752494,0.968586,False
+dsan,per_transfer,fst_macro_f1,few-shot,83,0.01,9.76552,3.28494,RealWorld_to_MHEALTH,0.38376,0.332606,0.676655,0.870215,False
+dsan,per_transfer,fst_macro_f1,few-shot,44,0.001,5.61923,4.10419,RealWorld_to_PAMAP2,0.609064,0.552646,0.744625,0.861973,False
+dsan,group,oracle,oracle (upper bound),94,0.01,8.6519,5.17667,MHEALTH_to_PAMAP2,0.49088,0.456898,0.372306,0.846318,False
+dsan,group,oracle,oracle (upper bound),94,0.01,8.6519,5.17667,MHEALTH_to_RealWorld,0.604573,0.591788,0.688044,0.888889,False
+dsan,group,oracle,oracle (upper bound),94,0.01,8.6519,5.17667,PAMAP2_to_MHEALTH,0.311508,0.240476,0.266667,0.967434,False
+dsan,group,oracle,oracle (upper bound),94,0.01,8.6519,5.17667,PAMAP2_to_RealWorld,0.626053,0.601892,0.654846,0.863999,False
+dsan,group,oracle,oracle (upper bound),94,0.01,8.6519,5.17667,RealWorld_to_MHEALTH,0.166667,0.1,0.166667,0.0828491,True
+dsan,group,oracle,oracle (upper bound),94,0.01,8.6519,5.17667,RealWorld_to_PAMAP2,0.689344,0.717543,0.816771,0.889897,False
+dsan,per_transfer,oracle,oracle (upper bound),49,0.005,8.42976,6.23328,MHEALTH_to_PAMAP2,0.373002,0.337971,0.529943,0.890317,False
+dsan,per_transfer,oracle,oracle (upper bound),94,0.01,8.6519,5.17667,MHEALTH_to_RealWorld,0.604573,0.591788,0.688044,0.888889,False
+dsan,per_transfer,oracle,oracle (upper bound),0,0.0003,1.87449,1.59,PAMAP2_to_MHEALTH,0.23775,0.175983,0.449655,0.951233,False
+dsan,per_transfer,oracle,oracle (upper bound),76,0.005,8.34305,0.924563,PAMAP2_to_RealWorld,0.775391,0.763487,0.75476,0.969369,False
+dsan,per_transfer,oracle,oracle (upper bound),83,0.01,9.76552,3.28494,RealWorld_to_MHEALTH,0.38376,0.332606,0.676655,0.870215,False
+dsan,per_transfer,oracle,oracle (upper bound),23,0.0005,8.83217,5.61331,RealWorld_to_PAMAP2,0.647626,0.594554,0.832332,0.789086,False
+dsan,fixed,combination_0,reference,0,0.0003,1.87449,1.59,MHEALTH_to_PAMAP2,0.120649,0.14187,0.143261,0.775341,False
+dsan,fixed,combination_0,reference,0,0.0003,1.87449,1.59,MHEALTH_to_RealWorld,0.218599,0.211254,0.158309,0.78645,False
+dsan,fixed,combination_0,reference,0,0.0003,1.87449,1.59,PAMAP2_to_MHEALTH,0.23775,0.175983,0.449655,0.951233,False
+dsan,fixed,combination_0,reference,0,0.0003,1.87449,1.59,PAMAP2_to_RealWorld,0.521351,0.491075,0.519496,0.944869,False
+dsan,fixed,combination_0,reference,0,0.0003,1.87449,1.59,RealWorld_to_MHEALTH,0.293114,0.286023,0.392737,0.78676,False
+dsan,fixed,combination_0,reference,0,0.0003,1.87449,1.59,RealWorld_to_PAMAP2,0.768522,0.701749,0.786819,0.8841,False
+dsan,fixed,combination_1,reference,1,0.001,1.87449,1.59,MHEALTH_to_PAMAP2,0.262818,0.229789,0.306906,0.883598,False
+dsan,fixed,combination_1,reference,1,0.001,1.87449,1.59,MHEALTH_to_RealWorld,0.238002,0.232303,0.259385,0.755748,False
+dsan,fixed,combination_1,reference,1,0.001,1.87449,1.59,PAMAP2_to_MHEALTH,0.306411,0.24218,0.265655,0.931768,False
+dsan,fixed,combination_1,reference,1,0.001,1.87449,1.59,PAMAP2_to_RealWorld,0.643757,0.628989,0.484695,0.900176,False
+dsan,fixed,combination_1,reference,1,0.001,1.87449,1.59,RealWorld_to_MHEALTH,0.414437,0.365519,0.449468,0.879647,False
+dsan,fixed,combination_1,reference,1,0.001,1.87449,1.59,RealWorld_to_PAMAP2,0.540579,0.475482,0.726784,0.810809,False

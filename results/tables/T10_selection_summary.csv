@@ -1,0 +1,65 @@
+method,selection,criterion,kind,n_transfers,combinations,target_test_weighted_f1_mean,target_test_weighted_f1_sd,target_test_macro_f1_mean,target_val_weighted_f1_mean,source_test_weighted_f1_mean,collapsed_transfers,target_test_weighted_f1_mean_minus_oracle,target_test_macro_f1_mean_minus_oracle
+deep_coral,group,combination_0,reference,6,0,0.249135,0.181067,0.206601,0.335693,0.872571,0,-0.0740615,-0.077533
+deep_coral,group,combination_1,reference,6,1,0.253592,0.155943,0.214554,0.305954,0.884616,0,-0.0696045,-0.06958
+deep_coral,group,src_ce,label-free,6,48,0.262473,0.147845,0.23297,0.320318,0.925306,0,-0.0607231,-0.0511631
+deep_coral,group,src_macro_f1,label-free,6,20,0.228264,0.127703,0.209457,0.281109,0.919187,0,-0.0949323,-0.0746769
+deep_coral,group,dev_ce,label-free,6,73,0.29953,0.150859,0.261278,0.353033,0.85084,0,-0.0236657,-0.0228551
+deep_coral,group,fst_ce,few-shot,6,3,0.280975,0.169532,0.246153,0.349043,0.889017,0,-0.0422213,-0.0379804
+deep_coral,group,fst_macro_f1,few-shot,6,36,0.323196,0.180906,0.284133,0.37058,0.906685,0,0,0
+deep_coral,group,oracle,oracle (upper bound),6,36,0.323196,0.180906,0.284133,0.37058,0.906685,0,0,0
+dann,group,combination_0,reference,6,0,0.403917,0.210755,0.383435,0.407804,0.85943,0,0.0415303,0.0443511
+dann,group,combination_1,reference,6,1,0.385331,0.261829,0.376607,0.38417,0.856306,0,0.0229438,0.0375222
+dann,group,src_ce,label-free,6,28,0.253473,0.218171,0.22815,0.384095,0.889238,0,-0.108914,-0.110934
+dann,group,src_macro_f1,label-free,6,28,0.253473,0.218171,0.22815,0.384095,0.889238,0,-0.108914,-0.110934
+dann,group,dev_ce,label-free,6,33,0.336385,0.270448,0.321308,0.381228,0.865179,0,-0.0260022,-0.0177764
+dann,group,fst_ce,few-shot,6,65,0.358668,0.249587,0.340967,0.470061,0.883776,0,-0.00371832,0.0018822
+dann,group,fst_macro_f1,few-shot,6,65,0.358668,0.249587,0.340967,0.470061,0.883776,0,-0.00371832,0.0018822
+dann,group,oracle,oracle (upper bound),6,9,0.362387,0.215083,0.339084,0.48008,0.881317,0,0,0
+dsan,group,combination_0,reference,6,0,0.359998,0.240677,0.334659,0.408379,0.854792,0,-0.121506,-0.116774
+dsan,group,combination_1,reference,6,1,0.401001,0.16322,0.362377,0.415482,0.860291,0,-0.0805035,-0.089056
+dsan,group,src_ce,label-free,6,83,0.400439,0.222132,0.359331,0.399375,0.894574,0,-0.0810648,-0.0921019
+dsan,group,src_macro_f1,label-free,6,72,0.453007,0.285628,0.401021,0.470189,0.867467,0,-0.0284972,-0.0504117
+dsan,group,dev_ce,label-free,6,60,0.0632919,0.0610673,0.0556101,0.0817761,0.128035,6,-0.418212,-0.395823
+dsan,group,fst_ce,few-shot,6,6,0.123868,0.0719809,0.111464,0.0902477,0.174006,5,-0.357636,-0.339969
+dsan,group,fst_macro_f1,few-shot,6,94,0.481504,0.20364,0.451433,0.494217,0.756565,1,0,0
+dsan,group,oracle,oracle (upper bound),6,94,0.481504,0.20364,0.451433,0.494217,0.756565,1,0,0
+mean of the methods,group,combination_0,reference,18,,0.337683,,0.308232,0.383959,0.862264,0,-0.0513459,-0.0499853
+mean of the methods,group,combination_1,reference,18,,0.346641,,0.317846,0.368535,0.867071,0,-0.0423881,-0.0403712
+mean of the methods,group,src_ce,label-free,18,,0.305462,,0.273484,0.367929,0.903039,0,-0.0835673,-0.084733
+mean of the methods,group,src_macro_f1,label-free,18,,0.311581,,0.279543,0.378464,0.891964,0,-0.0774478,-0.0786742
+mean of the methods,group,dev_ce,label-free,18,,0.233069,,0.212732,0.272013,0.614684,6,-0.15596,-0.145485
+mean of the methods,group,fst_ce,few-shot,18,,0.254504,,0.232861,0.303117,0.648933,5,-0.134525,-0.125356
+mean of the methods,group,fst_macro_f1,few-shot,18,,0.38779,,0.358844,0.444953,0.849009,1,-0.00123944,0.000627401
+mean of the methods,group,oracle,oracle (upper bound),18,,0.389029,,0.358217,0.448292,0.848189,1,0,0
+deep_coral,per_transfer,combination_0,reference,6,0,0.249135,0.181067,0.206601,0.335693,0.872571,0,-0.0628898,-0.0747043
+deep_coral,per_transfer,combination_1,reference,6,1,0.253592,0.155943,0.214554,0.305954,0.884616,0,-0.0584328,-0.0667514
+deep_coral,per_transfer,src_ce,label-free,6,19 20 46 56 71 74,0.306431,0.129382,0.263925,0.269283,0.901707,0,-0.00559322,-0.0173796
+deep_coral,per_transfer,src_macro_f1,label-free,6,11 20 21 60 71 78,0.307449,0.151836,0.266469,0.25699,0.887274,0,-0.00457549,-0.0148361
+deep_coral,per_transfer,dev_ce,label-free,6,4 6 65 73 74 96,0.265555,0.151892,0.239381,0.329797,0.88444,0,-0.0464696,-0.0419237
+deep_coral,per_transfer,fst_ce,few-shot,6,3 26 42 48 74,0.292848,0.221012,0.261244,0.420626,0.90953,0,-0.0191759,-0.0200614
+deep_coral,per_transfer,fst_macro_f1,few-shot,6,3 17 43 55 96 97,0.351475,0.14675,0.321159,0.508922,0.868855,0,0.0394506,0.0398537
+deep_coral,per_transfer,oracle,oracle (upper bound),6,3 5 17 43 55 80,0.312024,0.145757,0.281305,0.520076,0.849192,0,0,0
+dann,per_transfer,combination_0,reference,6,0,0.403917,0.210755,0.383435,0.407804,0.85943,0,-0.084019,-0.0725446
+dann,per_transfer,combination_1,reference,6,1,0.385331,0.261829,0.376607,0.38417,0.856306,0,-0.102606,-0.0793735
+dann,per_transfer,src_ce,label-free,6,10 16 37 64 65 83,0.343223,0.264023,0.320903,0.46313,0.90325,0,-0.144713,-0.135077
+dann,per_transfer,src_macro_f1,label-free,6,14 37 47 60 85 98,0.352381,0.253039,0.334124,0.430695,0.87811,0,-0.135555,-0.121856
+dann,per_transfer,dev_ce,label-free,6,7 12 13 33 76 93,0.315555,0.266474,0.303124,0.372626,0.895254,0,-0.172381,-0.152856
+dann,per_transfer,fst_ce,few-shot,6,12 14 23 65 99,0.414496,0.256899,0.395091,0.53376,0.864144,0,-0.0734406,-0.0608887
+dann,per_transfer,fst_macro_f1,few-shot,6,5 7 29 56 65 97,0.458979,0.200305,0.431698,0.592393,0.869904,0,-0.0289569,-0.0242823
+dann,per_transfer,oracle,oracle (upper bound),6,5 14 25 65 99,0.487936,0.185455,0.45598,0.614011,0.853882,0,0,0
+dsan,per_transfer,combination_0,reference,6,0,0.359998,0.240677,0.334659,0.408379,0.854792,0,-0.143686,-0.131406
+dsan,per_transfer,combination_1,reference,6,1,0.401001,0.16322,0.362377,0.415482,0.860291,0,-0.102683,-0.103688
+dsan,per_transfer,src_ce,label-free,6,2 40 55 69 72 78,0.348823,0.23743,0.318247,0.380756,0.873296,0,-0.154861,-0.147819
+dsan,per_transfer,src_macro_f1,label-free,6,2 69 70 94,0.363934,0.235804,0.329905,0.373572,0.892235,0,-0.13975,-0.13616
+dsan,per_transfer,dev_ce,label-free,6,1 13 49 60 68 91,0.361831,0.27353,0.351687,0.361901,0.616445,2,-0.141853,-0.114378
+dsan,per_transfer,fst_ce,few-shot,6,0 6 69 83 94 96,0.429108,0.290131,0.408581,0.509855,0.702409,1,-0.074576,-0.0574843
+dsan,per_transfer,fst_macro_f1,few-shot,6,40 44 69 83 94 98,0.53069,0.105742,0.494592,0.622731,0.887504,0,0.0270064,0.0285274
+dsan,per_transfer,oracle,oracle (upper bound),6,0 23 49 76 83 94,0.503684,0.203422,0.466065,0.655232,0.893185,0,0,0
+mean of the methods,per_transfer,combination_0,reference,18,,0.337683,,0.308232,0.383959,0.862264,0,-0.096865,-0.092885
+mean of the methods,per_transfer,combination_1,reference,18,,0.346641,,0.317846,0.368535,0.867071,0,-0.0879072,-0.083271
+mean of the methods,per_transfer,src_ce,label-free,18,,0.332826,,0.301025,0.371056,0.892751,0,-0.101722,-0.100092
+mean of the methods,per_transfer,src_macro_f1,label-free,18,,0.341255,,0.310166,0.353752,0.885873,0,-0.0932933,-0.0909509
+mean of the methods,per_transfer,dev_ce,label-free,18,,0.314314,,0.298064,0.354775,0.798713,2,-0.120234,-0.103052
+mean of the methods,per_transfer,fst_ce,few-shot,18,,0.378817,,0.354972,0.48808,0.825361,1,-0.0557308,-0.0461448
+mean of the methods,per_transfer,fst_macro_f1,few-shot,18,,0.447048,,0.415816,0.574682,0.875421,0,0.0125,0.0146996
+mean of the methods,per_transfer,oracle,oracle (upper bound),18,,0.434548,,0.401117,0.596439,0.86542,0,0,0

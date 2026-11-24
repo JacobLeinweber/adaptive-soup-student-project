@@ -455,6 +455,134 @@ The domain probe was computed only for the previous variant (five seeds, each fr
 - Domain probe over all transfers (accuracy of a linear classifier that separates source from target features; 50 % = not separable): Baseline 93.5 ± 0.2 %, Deep CORAL 92.0 ± 0.3 %, CORAL control 92.6 ± 0.3 %, DANN 93.5 ± 0.5 %, DANN control 93.2 ± 0.2 %, DSAN 81.7 ± 0.4 %, DSAN control 93.3 ± 0.1 %.
 - Domain probe, method minus its own control, paired by seed: Deep CORAL −0.6 ± 0.5 points, DANN +0.3 ± 0.3 points, DSAN −11.6 ± 0.5 points.
 
+## Hyperparameter search, cross-dataset (seed 52, pre-experiment)
+
+**No configuration is fixed here.** This section reports what each selection rule would choose and how good the choice is; the decision is open. Target labels were used only by the few-shot rule (FST, 25 labelled target-val windows), by the oracle (all of target val, upper bound) and for scoring. Target test is read only for combinations that a rule has already chosen and for the two fixed reference combinations.
+
+**Setup.** AdaTime's random search over learning rate, source weight and alignment weight ([hp_search_protocol.md](hp_search_protocol.md)), 100 combinations per method, each run on all six cross-dataset transfers, every run continuing the supplied seed-52 source-only model for 30 epochs. Combination 0 is the Stage-2 setting (AdaTime weights, learning rate 3e-4), combination 1 AdaTime's `hparams.py` (same weights, learning rate 5e-4 for Deep CORAL and 1e-3 for DANN and DSAN). All 1800 runs were computed on a CUDA GPU with tag `hp-search-v1`; all combinations are complete and no run failed (`results/tables/T10_import_checks.csv`).
+
+**Device.** The Stage-2 runs are from Apple MPS. Combination 0 on CUDA differs from the same setting on MPS about as much as another seed does: weighted F1 on target test by a median of 4.6 points (median SD over the five seeds of the shared start: 5.6), on source test by 3.0 (seed SD 4.7). The numbers of this section are therefore compared only among themselves, not with the Stage-2 tables.
+
+**Selection rules.** Label-free: SRC = cross-entropy or macro-F1 on source validation; DEV = deep embedded validation in the version after the DEV audit (T12): cross-entropy per window, control-variate coefficient set to 0 when all importance weights are equal, domain classifier seed 52. Few-shot: FST = cross-entropy or macro-F1 on 5 fixed labelled target-val windows per class. Upper bound: oracle = weighted F1 on all of target val. *One combination for the group* (main variant): the criterion averaged over the six transfers decides; *one per transfer* (additional): every transfer takes its own best combination. Ties go to the smaller combination id.
+
+The DEV audit (T12) found DEV not usable by its pre-registered criteria on our splits (T7: not usable, T10: not usable; `results/tables/T12_dev_usability.csv`, decision in [decisions.md](decisions.md)); it is listed for completeness.
+
+**Weighted F1 on target test (%), one combination for the cross-dataset group (main variant)**: mean ± SD over the six transfers; in brackets the difference to the oracle in points.
+
+| Method | Comb. 0 | Comb. 1 | SRC CE | SRC macro-F1 | DEV | FST CE | FST macro-F1 | Oracle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deep CORAL | 24.9 ± 18.1 (−7.4) | 25.4 ± 15.6 (−7.0) | 26.2 ± 14.8 (−6.1) | 22.8 ± 12.8 (−9.5) | 30.0 ± 15.1 (−2.4) | 28.1 ± 17.0 (−4.2) | 32.3 ± 18.1 (+0.0) | 32.3 ± 18.1 |
+| DANN | 40.4 ± 21.1 (+4.2) | 38.5 ± 26.2 (+2.3) | 25.3 ± 21.8 (−10.9) | 25.3 ± 21.8 (−10.9) | 33.6 ± 27.0 (−2.6) | 35.9 ± 25.0 (−0.4) | 35.9 ± 25.0 (−0.4) | 36.2 ± 21.5 |
+| DSAN | 36.0 ± 24.1 (−12.2) | 40.1 ± 16.3 (−8.1) | 40.0 ± 22.2 (−8.1) | 45.3 ± 28.6 (−2.8) | 6.3 ± 6.1 (−41.8) | 12.4 ± 7.2 (−35.8) | 48.2 ± 20.4 (+0.0) | 48.2 ± 20.4 |
+| Mean of the methods | 33.8 (−5.1) | 34.7 (−4.2) | 30.5 (−8.4) | 31.2 (−7.7) | 23.3 (−15.6) | 25.5 (−13.5) | 38.8 (−0.1) | 38.9 |
+
+**Weighted F1 on target test (%), one combination per transfer (additional variant)**: mean ± SD over the six transfers; in brackets the difference to the oracle in points.
+
+| Method | Comb. 0 | Comb. 1 | SRC CE | SRC macro-F1 | DEV | FST CE | FST macro-F1 | Oracle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deep CORAL | 24.9 ± 18.1 (−6.3) | 25.4 ± 15.6 (−5.8) | 30.6 ± 12.9 (−0.6) | 30.7 ± 15.2 (−0.5) | 26.6 ± 15.2 (−4.6) | 29.3 ± 22.1 (−1.9) | 35.1 ± 14.7 (+3.9) | 31.2 ± 14.6 |
+| DANN | 40.4 ± 21.1 (−8.4) | 38.5 ± 26.2 (−10.3) | 34.3 ± 26.4 (−14.5) | 35.2 ± 25.3 (−13.6) | 31.6 ± 26.6 (−17.2) | 41.4 ± 25.7 (−7.3) | 45.9 ± 20.0 (−2.9) | 48.8 ± 18.5 |
+| DSAN | 36.0 ± 24.1 (−14.4) | 40.1 ± 16.3 (−10.3) | 34.9 ± 23.7 (−15.5) | 36.4 ± 23.6 (−14.0) | 36.2 ± 27.4 (−14.2) | 42.9 ± 29.0 (−7.5) | 53.1 ± 10.6 (+2.7) | 50.4 ± 20.3 |
+| Mean of the methods | 33.8 (−9.7) | 34.7 (−8.8) | 33.3 (−10.2) | 34.1 (−9.3) | 31.4 (−12.0) | 37.9 (−5.6) | 44.7 (+1.2) | 43.5 |
+
+**Macro-F1 on target test (%)**, one combination for the group, mean over the six transfers.
+
+| Method | Comb. 0 | Comb. 1 | SRC CE | SRC macro-F1 | DEV | FST CE | FST macro-F1 | Oracle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deep CORAL | 20.7 | 21.5 | 23.3 | 20.9 | 26.1 | 24.6 | 28.4 | 28.4 |
+| DANN | 38.3 | 37.7 | 22.8 | 22.8 | 32.1 | 34.1 | 34.1 | 33.9 |
+| DSAN | 33.5 | 36.2 | 35.9 | 40.1 | 5.6 | 11.1 | 45.1 | 45.1 |
+| Mean of the methods | 30.8 | 31.8 | 27.3 | 28.0 | 21.3 | 23.3 | 35.9 | 35.8 |
+
+**Chosen combinations** (one for the group): id, learning rate, source weight, alignment weight; in brackets the number of transfers in which the chosen model collapses (weighted F1 on source test below 20 %).
+
+| Method | Comb. 0 | Comb. 1 | SRC CE | SRC macro-F1 | DEV | FST CE | FST macro-F1 | Oracle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deep CORAL | 0: 0.0003 / 0.10 / 4.23 | 1: 0.0005 / 0.10 / 4.23 | 48: 0.01 / 0.53 / 3.01 | 20: 0.01 / 6.45 / 9.85 | 73: 0.001 / 3.95 / 0.40 | 3: 0.001 / 0.16 / 5.55 | 36: 0.01 / 1.89 / 4.28 | 36: 0.01 / 1.89 / 4.28 |
+| DANN | 0: 0.0003 / 5.14 / 2.94 | 1: 0.001 / 5.14 / 2.94 | 28: 0.01 / 6.39 / 1.01 | 28: 0.01 / 6.39 / 1.01 | 33: 0.001 / 2.33 / 0.64 | 65: 0.005 / 0.38 / 9.46 | 65: 0.005 / 0.38 / 9.46 | 9: 0.005 / 6.17 / 3.45 |
+| DSAN | 0: 0.0003 / 1.87 / 1.59 | 1: 0.001 / 1.87 / 1.59 | 83: 0.01 / 9.77 / 3.28 | 72: 0.01 / 8.03 / 3.71 | 60: 0.01 / 4.14 / 5.74 (6) | 6: 0.001 / 5.42 / 9.32 (5) | 94: 0.01 / 8.65 / 5.18 (1) | 94: 0.01 / 8.65 / 5.18 (1) |
+
+**Rank correlation with the oracle**: Spearman correlation over the 100 combinations between each criterion (oriented so that higher is better) and the weighted F1 on target val, per transfer-method pair; mean over the six transfers per method and over all 18 pairs. DEV (old): as stored by the search, before the T12 correction.
+
+| Method | SRC CE | SRC macro-F1 | DEV | DEV (old) | FST CE | FST macro-F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Deep CORAL | 0.04 | 0.08 | 0.00 | 0.00 | 0.28 | 0.80 |
+| DANN | 0.06 | 0.10 | 0.00 | 0.00 | 0.38 | 0.85 |
+| DSAN | 0.42 | 0.75 | 0.10 | 0.36 | -0.12 | 0.93 |
+| All 18 pairs | 0.18 | 0.31 | 0.04 | 0.12 | 0.18 | 0.86 |
+
+**Learning rate.** Weighted F1 on target val (%), mean over all runs with this learning rate (all six transfers), and the share of collapsed runs. 3e-4 is combination 0 only.
+
+| Method | 0.0003 | 0.0005 | 0.001 | 0.005 | 0.01 |
+|---|---:|---:|---:|---:|---:|
+| Deep CORAL | 33.6 (0 %) | 31.8 (0 %) | 30.8 (0 %) | 29.3 (0 %) | 30.9 (0 %) |
+| DANN | 40.8 (0 %) | 40.0 (0 %) | 37.6 (0 %) | 38.2 (0 %) | 38.0 (0 %) |
+| DSAN | 40.8 (0 %) | 31.1 (18 %) | 26.9 (33 %) | 20.7 (58 %) | 22.4 (54 %) |
+
+Spearman correlation of each parameter with the weighted F1 on target val over the 98 random combinations, mean over the six transfers:
+
+| Method | Learning rate | Source weight | Alignment weight | Alignment / source |
+|---|---:|---:|---:|---:|
+| Deep CORAL | -0.05 | -0.04 | 0.00 | 0.04 |
+| DANN | -0.02 | 0.05 | 0.00 | -0.06 |
+| DSAN | -0.18 | 0.39 | -0.34 | -0.60 |
+
+DSAN, all runs (all learning rates and transfers) by range of the source weight and of the LMMD weight: share of collapsed and of non-finite runs, mean weighted F1 on target val (%). Deep CORAL and DANN have no collapsed and no non-finite run in any range (`results/tables/T10_parameter_effects.csv`).
+
+| Parameter | Range | Runs | Collapsed | Non-finite | Target-val WF1 |
+|---|---:|---:|---:|---:|---:|
+| source weight | [0.1, 1.0) | 66 | 92 % | 1.5 % | 8.8 |
+| source weight | [1.0, 2.5) | 66 | 44 % | 0.0 % | 24.7 |
+| source weight | [2.5, 5.0) | 120 | 47 % | 0.0 % | 22.9 |
+| source weight | [5.0, 7.5) | 156 | 34 % | 0.0 % | 26.3 |
+| source weight | [7.5, 10.0) | 192 | 14 % | 0.0 % | 34.7 |
+| LMMD weight | [0.0, 1.0) | 42 | 14 % | 2.4 % | 31.5 |
+| LMMD weight | [1.0, 2.5) | 108 | 8 % | 0.0 % | 36.1 |
+| LMMD weight | [2.5, 5.0) | 138 | 25 % | 0.0 % | 30.5 |
+| LMMD weight | [5.0, 7.5) | 180 | 56 % | 0.0 % | 21.0 |
+| LMMD weight | [7.5, 10.0) | 132 | 56 % | 0.0 % | 19.0 |
+
+**DSAN stable range.** Random combinations (98) by the ratio LMMD weight / source weight, relative to the AdaTime ratio 0.848 (T7: no collapse at ×1, collapse from ×2); stable = no collapsed transfer and no non-finite run.
+
+| Ratio | Combinations | Stable | Mean collapsed transfers |
+|---|---:|---:|---:|
+| ratio ≤ AdaTime ratio (T7 ×1) | 48 | 40 | 0.4 |
+| AdaTime ratio < ratio ≤ 2 × (T7 ×2) | 30 | 8 | 3.3 |
+| ratio > 2 × AdaTime ratio | 20 | 0 | 5.3 |
+
+**Combination 1 against combination 0** (AdaTime learning rate against 3e-4, same loss weights), paired by transfer: mean ± SD of the six differences (points; SRC CE in nats), in brackets the transfers in which combination 1 is higher.
+
+| Method | Learning rate of comb. 1 | Target test WF1 | Target val WF1 | Source test WF1 | SRC CE |
+|---|---:|---:|---:|---:|---:|
+| Deep CORAL | 0.0005 | +0.4 ± 3.9 (3/6) | −3.0 ± 6.0 (2/6) | +1.2 ± 8.2 (5/6) | −0.3 ± 0.52 (2/6) |
+| DANN | 0.001 | −1.9 ± 11.7 (3/6) | −2.4 ± 15.0 (3/6) | −0.3 ± 6.7 (3/6) | +0.5 ± 1.26 (4/6) |
+| DSAN | 0.001 | +4.1 ± 13.9 (5/6) | +0.7 ± 12.5 (3/6) | +0.5 ± 7.6 (2/6) | +0.1 ± 0.90 (4/6) |
+
+**Figure 16.** Weighted F1 on target test of the combination each rule chooses; bars = mean over the six transfers, dots = the transfers. Top: one combination for the group; bottom: one per transfer. Grey: fixed references; full colour: label-free rules; light colour: few-shot; outlined: oracle on target val (upper bound).
+
+![Figure 16](figures/fig16_hp_search_selection.png)
+
+**Figure 17.** Spearman correlation of each criterion with the weighted F1 on target val over the 100 combinations, per transfer (dots) and mean over the transfers (black line).
+
+![Figure 17](figures/fig17_hp_search_rank_correlation.png)
+
+**Figure 18.** Weighted F1 on target val (mean over the six transfers) of every combination against its learning rate, source weight and alignment weight. Open circles: at least one collapsed transfer; diamonds: combinations 0 and 1.
+
+![Figure 18](figures/fig18_hp_search_parameters.png)
+
+**Figure 19.** DSAN: number of collapsed transfers of every combination by source weight and LMMD weight, one panel per learning rate. Lines: the AdaTime ratio LMMD / source weight (solid, T7 ×1) and twice that ratio (dashed, T7 ×2).
+
+![Figure 19](figures/fig19_dsan_stability.png)
+
+**Observations (hyperparameter search).** Only statements that follow directly from the T10 tables; one seed and one device, so differences of a few points are within the variation between seeds.
+
+- One combination for the group, mean of the three methods: the best label-free criterion (SRC macro-F1) reaches 31.2 % weighted F1 on target test, combination 0 33.8 %, combination 1 34.7 %, FST macro-F1 38.8 % and the oracle 38.9 %.
+- One combination per transfer, mean of the three methods: the best label-free criterion (SRC macro-F1) reaches 34.1 % weighted F1 on target test, combination 0 33.8 %, combination 1 34.7 %, FST macro-F1 44.7 % and the oracle 43.5 %.
+- DEV chooses for DSAN a combination whose model collapses in 6 of 6 transfers (weighted F1 on target test 6.3 %); the mean DEV over the transfers is dominated by single, very negative values.
+- Mean Spearman correlation with the oracle over the 18 transfer-method pairs: SRC CE 0.18, SRC macro-F1 0.31, DEV 0.04, DEV (old) 0.12, FST CE 0.18, FST macro-F1 0.86.
+- DSAN: 48 of 98 random combinations have no collapsed transfer; with an LMMD-to-source ratio at most the AdaTime ratio (the largest without collapse in T7) 40 of 48, above it 8 of 50.
+- Deep CORAL and DANN never collapse, also not at learning rate 1e-2; DSAN collapses in 225 of 600 runs.
+
 ## Limitations
 
 Five seeds that all start from one source-only model, the last epoch without model selection, loss weights taken over from another benchmark without tuning, and small target test sets on some transfers limit what these numbers show. See [limitations.md](limitations.md).

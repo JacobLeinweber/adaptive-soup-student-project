@@ -1,0 +1,176 @@
+method,transfer,criterion,spearman,n_combinations,n_not_computable
+deep_coral,MHEALTH_to_PAMAP2,src_ce,0.0515692,100,0
+deep_coral,MHEALTH_to_PAMAP2,src_macro_f1,0.00654931,100,0
+deep_coral,MHEALTH_to_PAMAP2,dev_ce,-0.142814,100,0
+deep_coral,MHEALTH_to_PAMAP2,fst_ce,-0.0163816,100,0
+deep_coral,MHEALTH_to_PAMAP2,fst_macro_f1,0.745954,100,0
+deep_coral,MHEALTH_to_PAMAP2,dev_ce_adatime,-0.142814,100,0
+deep_coral,MHEALTH_to_PAMAP2,dev_01,-0.151155,100,0
+deep_coral,MHEALTH_to_RealWorld,src_ce,-0.0610981,100,0
+deep_coral,MHEALTH_to_RealWorld,src_macro_f1,0.189024,100,0
+deep_coral,MHEALTH_to_RealWorld,dev_ce,0.0721032,100,0
+deep_coral,MHEALTH_to_RealWorld,fst_ce,0.0241944,100,0
+deep_coral,MHEALTH_to_RealWorld,fst_macro_f1,0.677986,100,0
+deep_coral,MHEALTH_to_RealWorld,dev_ce_adatime,0.0721032,100,0
+deep_coral,MHEALTH_to_RealWorld,dev_01,0.139598,100,0
+deep_coral,PAMAP2_to_MHEALTH,src_ce,-0.0323586,100,0
+deep_coral,PAMAP2_to_MHEALTH,src_macro_f1,-0.0112823,100,0
+deep_coral,PAMAP2_to_MHEALTH,dev_ce,0.0903665,100,0
+deep_coral,PAMAP2_to_MHEALTH,fst_ce,0.407261,100,0
+deep_coral,PAMAP2_to_MHEALTH,fst_macro_f1,0.860995,100,0
+deep_coral,PAMAP2_to_MHEALTH,dev_ce_adatime,0.0903665,100,0
+deep_coral,PAMAP2_to_MHEALTH,dev_01,0.0379218,100,0
+deep_coral,PAMAP2_to_RealWorld,src_ce,0.216442,100,0
+deep_coral,PAMAP2_to_RealWorld,src_macro_f1,0.212505,100,0
+deep_coral,PAMAP2_to_RealWorld,dev_ce,0.0347915,100,0
+deep_coral,PAMAP2_to_RealWorld,fst_ce,0.589847,100,0
+deep_coral,PAMAP2_to_RealWorld,fst_macro_f1,0.776742,100,0
+deep_coral,PAMAP2_to_RealWorld,dev_ce_adatime,0.0347915,100,0
+deep_coral,PAMAP2_to_RealWorld,dev_01,0.135722,100,0
+deep_coral,RealWorld_to_MHEALTH,src_ce,-0.0988274,100,0
+deep_coral,RealWorld_to_MHEALTH,src_macro_f1,-0.118366,100,0
+deep_coral,RealWorld_to_MHEALTH,dev_ce,-0.0472204,100,0
+deep_coral,RealWorld_to_MHEALTH,fst_ce,0.140173,100,0
+deep_coral,RealWorld_to_MHEALTH,fst_macro_f1,0.947048,100,0
+deep_coral,RealWorld_to_MHEALTH,dev_ce_adatime,-0.0472204,100,0
+deep_coral,RealWorld_to_MHEALTH,dev_01,0.0159802,100,0
+deep_coral,RealWorld_to_PAMAP2,src_ce,0.158692,100,0
+deep_coral,RealWorld_to_PAMAP2,src_macro_f1,0.191083,100,0
+deep_coral,RealWorld_to_PAMAP2,dev_ce,0.0187579,100,0
+deep_coral,RealWorld_to_PAMAP2,fst_ce,0.553411,100,0
+deep_coral,RealWorld_to_PAMAP2,fst_macro_f1,0.761982,100,0
+deep_coral,RealWorld_to_PAMAP2,dev_ce_adatime,0.0187579,100,0
+deep_coral,RealWorld_to_PAMAP2,dev_01,-0.0573897,100,0
+deep_coral,group mean,src_ce,-0.0438524,100,0
+deep_coral,group mean,src_macro_f1,-0.14093,100,0
+deep_coral,group mean,dev_ce,0.00966097,100,0
+deep_coral,group mean,fst_ce,0.355164,100,0
+deep_coral,group mean,fst_macro_f1,0.770033,100,0
+deep_coral,group mean,dev_ce_adatime,0.00966097,100,0
+deep_coral,group mean,dev_01,0.0584098,100,0
+dann,MHEALTH_to_PAMAP2,src_ce,0.123252,100,0
+dann,MHEALTH_to_PAMAP2,src_macro_f1,0.0582941,100,0
+dann,MHEALTH_to_PAMAP2,dev_ce,0.0772877,100,0
+dann,MHEALTH_to_PAMAP2,fst_ce,0.217822,100,0
+dann,MHEALTH_to_PAMAP2,fst_macro_f1,0.793772,100,0
+dann,MHEALTH_to_PAMAP2,dev_ce_adatime,0.0772877,100,0
+dann,MHEALTH_to_PAMAP2,dev_01,0.010429,100,0
+dann,MHEALTH_to_RealWorld,src_ce,0.251641,100,0
+dann,MHEALTH_to_RealWorld,src_macro_f1,0.184158,100,0
+dann,MHEALTH_to_RealWorld,dev_ce,0.0149535,100,0
+dann,MHEALTH_to_RealWorld,fst_ce,0.303966,100,0
+dann,MHEALTH_to_RealWorld,fst_macro_f1,0.830764,100,0
+dann,MHEALTH_to_RealWorld,dev_ce_adatime,0.0149535,100,0
+dann,MHEALTH_to_RealWorld,dev_01,-0.119076,100,0
+dann,PAMAP2_to_MHEALTH,src_ce,0.00677576,100,0
+dann,PAMAP2_to_MHEALTH,src_macro_f1,-0.0198952,100,0
+dann,PAMAP2_to_MHEALTH,dev_ce,-0.104781,100,0
+dann,PAMAP2_to_MHEALTH,fst_ce,0.243417,100,0
+dann,PAMAP2_to_MHEALTH,fst_macro_f1,0.912198,100,0
+dann,PAMAP2_to_MHEALTH,dev_ce_adatime,-0.104781,100,0
+dann,PAMAP2_to_MHEALTH,dev_01,0.0439494,100,0
+dann,PAMAP2_to_RealWorld,src_ce,0.155332,100,0
+dann,PAMAP2_to_RealWorld,src_macro_f1,0.351347,100,0
+dann,PAMAP2_to_RealWorld,dev_ce,0.145551,100,0
+dann,PAMAP2_to_RealWorld,fst_ce,0.586847,100,0
+dann,PAMAP2_to_RealWorld,fst_macro_f1,0.792967,100,0
+dann,PAMAP2_to_RealWorld,dev_ce_adatime,0.145551,100,0
+dann,PAMAP2_to_RealWorld,dev_01,0.131941,100,0
+dann,RealWorld_to_MHEALTH,src_ce,-0.254841,100,0
+dann,RealWorld_to_MHEALTH,src_macro_f1,-0.126505,100,0
+dann,RealWorld_to_MHEALTH,dev_ce,-0.0253827,100,0
+dann,RealWorld_to_MHEALTH,fst_ce,0.349897,100,0
+dann,RealWorld_to_MHEALTH,fst_macro_f1,0.929651,100,0
+dann,RealWorld_to_MHEALTH,dev_ce_adatime,-0.0253827,100,0
+dann,RealWorld_to_MHEALTH,dev_01,0.00877293,100,0
+dann,RealWorld_to_PAMAP2,src_ce,0.0932133,100,0
+dann,RealWorld_to_PAMAP2,src_macro_f1,0.180498,100,0
+dann,RealWorld_to_PAMAP2,dev_ce,-0.0994899,100,0
+dann,RealWorld_to_PAMAP2,fst_ce,0.584062,100,0
+dann,RealWorld_to_PAMAP2,fst_macro_f1,0.860846,100,0
+dann,RealWorld_to_PAMAP2,dev_ce_adatime,-0.0994899,100,0
+dann,RealWorld_to_PAMAP2,dev_01,-0.0914491,100,0
+dann,group mean,src_ce,-0.0779958,100,0
+dann,group mean,src_macro_f1,-0.0260426,100,0
+dann,group mean,dev_ce,0.0143294,100,0
+dann,group mean,fst_ce,0.0827243,100,0
+dann,group mean,fst_macro_f1,0.813417,100,0
+dann,group mean,dev_ce_adatime,0.0143294,100,0
+dann,group mean,dev_01,-0.0554215,100,0
+dsan,MHEALTH_to_PAMAP2,src_ce,-0.132688,100,0
+dsan,MHEALTH_to_PAMAP2,src_macro_f1,0.64905,100,0
+dsan,MHEALTH_to_PAMAP2,dev_ce,0.235281,100,0
+dsan,MHEALTH_to_PAMAP2,fst_ce,-0.392987,100,0
+dsan,MHEALTH_to_PAMAP2,fst_macro_f1,0.882444,100,0
+dsan,MHEALTH_to_PAMAP2,dev_ce_adatime,0.217967,100,1
+dsan,MHEALTH_to_PAMAP2,dev_01,0.656908,100,0
+dsan,MHEALTH_to_RealWorld,src_ce,-0.00210277,100,0
+dsan,MHEALTH_to_RealWorld,src_macro_f1,0.55828,100,0
+dsan,MHEALTH_to_RealWorld,dev_ce,-0.0266351,100,0
+dsan,MHEALTH_to_RealWorld,fst_ce,-0.479558,100,0
+dsan,MHEALTH_to_RealWorld,fst_macro_f1,0.965198,100,0
+dsan,MHEALTH_to_RealWorld,dev_ce_adatime,0.000864069,100,0
+dsan,MHEALTH_to_RealWorld,dev_01,0.323172,100,0
+dsan,PAMAP2_to_MHEALTH,src_ce,0.646642,100,0
+dsan,PAMAP2_to_MHEALTH,src_macro_f1,0.759751,100,0
+dsan,PAMAP2_to_MHEALTH,dev_ce,0.185518,100,0
+dsan,PAMAP2_to_MHEALTH,fst_ce,-0.649545,100,0
+dsan,PAMAP2_to_MHEALTH,fst_macro_f1,0.813508,100,0
+dsan,PAMAP2_to_MHEALTH,dev_ce_adatime,0.456052,100,29
+dsan,PAMAP2_to_MHEALTH,dev_01,0.273136,100,0
+dsan,PAMAP2_to_RealWorld,src_ce,0.679935,100,0
+dsan,PAMAP2_to_RealWorld,src_macro_f1,0.879009,100,0
+dsan,PAMAP2_to_RealWorld,dev_ce,0.136137,100,0
+dsan,PAMAP2_to_RealWorld,fst_ce,0.524498,100,0
+dsan,PAMAP2_to_RealWorld,fst_macro_f1,0.985645,100,0
+dsan,PAMAP2_to_RealWorld,dev_ce_adatime,0.756333,100,42
+dsan,PAMAP2_to_RealWorld,dev_01,0.286834,100,0
+dsan,RealWorld_to_MHEALTH,src_ce,0.709958,100,1
+dsan,RealWorld_to_MHEALTH,src_macro_f1,0.820208,100,0
+dsan,RealWorld_to_MHEALTH,dev_ce,0.0392016,100,1
+dsan,RealWorld_to_MHEALTH,fst_ce,-0.393401,100,1
+dsan,RealWorld_to_MHEALTH,fst_macro_f1,0.965063,100,0
+dsan,RealWorld_to_MHEALTH,dev_ce_adatime,0.67207,100,44
+dsan,RealWorld_to_MHEALTH,dev_01,0.155563,100,1
+dsan,RealWorld_to_PAMAP2,src_ce,0.645596,100,0
+dsan,RealWorld_to_PAMAP2,src_macro_f1,0.847653,100,0
+dsan,RealWorld_to_PAMAP2,dev_ce,0.0307556,100,0
+dsan,RealWorld_to_PAMAP2,fst_ce,0.657673,100,0
+dsan,RealWorld_to_PAMAP2,fst_macro_f1,0.960932,100,0
+dsan,RealWorld_to_PAMAP2,dev_ce_adatime,0.041382,100,1
+dsan,RealWorld_to_PAMAP2,dev_01,0.192837,100,0
+dsan,group mean,src_ce,0.573046,100,1
+dsan,group mean,src_macro_f1,0.852237,100,0
+dsan,group mean,dev_ce,0.128902,100,1
+dsan,group mean,fst_ce,-0.714116,100,1
+dsan,group mean,fst_macro_f1,0.959145,100,0
+dsan,group mean,dev_ce_adatime,0.781726,100,47
+dsan,group mean,dev_01,0.193143,100,1
+deep_coral,mean over transfers,src_ce,0.0390697,100,0
+deep_coral,mean over transfers,src_macro_f1,0.0782523,100,0
+deep_coral,mean over transfers,dev_ce,0.00433073,100,0
+deep_coral,mean over transfers,fst_ce,0.283084,100,0
+deep_coral,mean over transfers,fst_macro_f1,0.795118,100,0
+deep_coral,mean over transfers,dev_ce_adatime,0.00433073,100,0
+deep_coral,mean over transfers,dev_01,0.0201128,100,0
+dann,mean over transfers,src_ce,0.0625622,100,0
+dann,mean over transfers,src_macro_f1,0.104649,100,0
+dann,mean over transfers,dev_ce,0.00135633,100,0
+dann,mean over transfers,fst_ce,0.381002,100,0
+dann,mean over transfers,fst_macro_f1,0.853366,100,0
+dann,mean over transfers,dev_ce_adatime,0.00135633,100,0
+dann,mean over transfers,dev_01,-0.00257208,100,0
+dsan,mean over transfers,src_ce,0.424557,100,1
+dsan,mean over transfers,src_macro_f1,0.752325,100,0
+dsan,mean over transfers,dev_ce,0.100043,100,1
+dsan,mean over transfers,fst_ce,-0.12222,100,1
+dsan,mean over transfers,fst_macro_f1,0.928798,100,0
+dsan,mean over transfers,dev_ce_adatime,0.357445,100,117
+dsan,mean over transfers,dev_01,0.314742,100,1
+all,mean over 18 pairs,src_ce,0.175396,100,1
+all,mean over 18 pairs,src_macro_f1,0.311742,100,0
+all,mean over 18 pairs,dev_ce,0.0352433,100,1
+all,mean over 18 pairs,fst_ce,0.180622,100,1
+all,mean over 18 pairs,fst_macro_f1,0.859094,100,0
+all,mean over 18 pairs,dev_ce_adatime,0.121044,100,117
+all,mean over 18 pairs,dev_01,0.110761,100,1
