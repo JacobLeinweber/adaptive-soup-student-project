@@ -1,0 +1,45 @@
+group,check,value,ok,detail
+completeness,planned runs,1800,,
+completeness,"finished runs (result.json, report_only.json and all files present)",1800,yes,
+completeness,k = combinations finished for all 18 transfer-method pairs,100,yes,0-99
+completeness,incomplete combinations (excluded),0,yes,
+completeness,runs with error.json,0,yes,
+completeness,left-over temporary files in run folders,0,yes,
+completeness,run folders with result.json outside the plan,0,yes,
+completeness,errors.log present,False,,no failed run was logged
+provenance,code commit of every run = tag hp-search-v1,06d1fd655d48aa3aff9c92c568ea84599c891089,yes,hp-search-v1 = 06d1fd655d48aa3aff9c92c568ea84599c891089
+provenance,device (all runs),cuda (1800),yes,
+provenance,torch (all runs),2.14.1+cu130 (1800),yes,
+provenance,cuda (all runs),13.0 (1800),yes,
+provenance,python (all runs),3.12.10 (1800),yes,
+provenance,numpy (all runs),2.5.4 (1800),yes,
+provenance,sklearn (all runs),1.9.1 (1800),yes,
+provenance,platform (all runs),Windows-11-10.0.26100-SP0 (1800),yes,
+provenance,device_name (all runs),NVIDIA GeForce RTX 5070 Ti Laptop GPU (1800),yes,
+provenance,cudnn (all runs),92400 (1800),yes,
+provenance,cudnn_allow_tf32 (all runs),True (1800),yes,
+provenance,matmul_allow_tf32 (all runs),False (1800),yes,
+provenance,cudnn_deterministic (all runs),False (1800),yes,
+provenance,cudnn_benchmark (all runs),False (1800),yes,
+provenance,search_config.json: configuration digest = configs/hp_search_cross_dataset.json,fc6392d5bec5207ef950c4a498ddbfb18c88748cd5c865b7d561852a82eeb9a4,yes,
+provenance,search_config.json: commit and epochs,06d1fd655d48aa3aff9c92c568ea84599c891089 / 30,yes,
+provenance,"runs whose learning rate, source weight or alignment weight differ from the configuration",0,yes,
+provenance,"runs with other epochs, batch size, weight decay, seed or DEV seed",0,yes,
+provenance,start checkpoints: SHA-256 in the run = configuration = local file,mismatches: 0,yes,
+provenance,time span of the search (UTC) and summed run time,2026-11-22T20:47:35 to 2026-11-23T05:37:32,,8.78 h of runs
+consistency,"criteria.csv: rows, unique runs, runs with a JSON file","1800, 1800, 1800",yes,
+consistency,criteria.csv: cells that differ from the JSON file of the run (text exactly),0,yes,1800 runs x 89 columns
+consistency,"report_only_target.csv: rows, unique runs, runs with a JSON file","1800, 1800, 1800",yes,
+consistency,report_only_target.csv: cells that differ from the JSON file of the run (text exactly),0,yes,1800 runs x 22 columns
+consistency,criteria.csv: columns of target train or target test,0,yes,
+consistency,criteria.csv and report_only_target.csv contain the same runs,True,yes,
+consistency,FST windows per run,25,yes,
+consistency,"metrics recomputed from the stored predictions (source val, source test, FST, oracle, target train, target test) that differ",0,yes,1800 runs x 6 splits x 5 metrics
+consistency,DEV and eta recomputed from the stored weights and source-val CE that differ (relative 1e-9; runs with varying weights),0,yes,largest relative difference 3.19e-11 (BLAS of another machine)
+consistency,"runs whose DEV weights are all identical (Var(W) = 0, eta = 0/0, DEV = NaN)",116,,collapsed models with constant features
+consistency,runs whose DEV weights are identical up to rounding (SD/mean < 1e-12): DEV is not reproducible,91,,largest relative difference of DEV here vs stored 0.0526: eta = Cov/Var of rounding errors
+consistency,mean and maximum of the stored DEV weights that differ from result.json,0,yes,
+checkpoints,checkpoints loaded strictly (random sample + all of combination 0),54,yes,36 random (seed 52) + 18 of combination 0
+checkpoints,DANN discriminators in the sample loaded with finite weights,16,,
+checkpoints,"agreement of predictions here (mps) with outputs.npz, min / mean over runs x splits",0.9988 / 0.99997,yes,
+checkpoints,"source-val CE per window here against outputs.npz, largest difference",0.0203,yes,CUDA used TF32 in the convolutions

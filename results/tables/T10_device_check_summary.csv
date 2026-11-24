@@ -1,0 +1,25 @@
+quantity,column,effect,median_abs_diff,mean_abs_diff,max_abs_diff,pairs_identical,pairs
+WF1 source test,source_test_weighted_f1,training_device,0.03029325961107876,0.048961280981056815,0.1125651960905315,0,18
+WF1 source test,source_test_weighted_f1,evaluation_device,0.0,3.907915124920194e-05,0.00038010043027458806,16,18
+WF1 target test,target_test_weighted_f1,training_device,0.04588895459583293,0.0493756311507525,0.15729082054476928,0,18
+WF1 target test,target_test_weighted_f1,evaluation_device,0.0,4.1645495142490545e-05,0.0005446661638166539,16,18
+SRC CE,src_ce,training_device,0.278055595990979,0.6737846144244205,2.9659828293858577,0,18
+SRC CE,src_ce,evaluation_device,0.00012126542378165794,0.00012357160069812836,0.00031254140811687314,0,18
+SRC macro-F1,src_macro_f1,training_device,0.023714012309471233,0.04634321871273595,0.20000000000000007,2,18
+SRC macro-F1,src_macro_f1,evaluation_device,0.0,3.487970376821655e-05,0.0006278346678278979,17,18
+DEV (seed 52),dev_risk,training_device,4.160178481722703,43.55760258013648,577.7417956405109,0,18
+DEV (seed 52),dev_risk,evaluation_device,0.00241114715086721,25.455979868331628,455.66718383318664,0,18
+mean DEV weight,dev_weight_mean,training_device,1.9307676123109108,1199.740816818646,18494.788402978287,0,18
+mean DEV weight,dev_weight_mean,evaluation_device,0.006107354478599891,825.5807839585194,14830.393552355103,0,18
+FST WF1,fst_weighted_f1,training_device,0.03660092831145459,0.06960660035221439,0.3183333333333333,3,18
+FST WF1,fst_weighted_f1,evaluation_device,0.0,0.0,0.0,18,18
+oracle WF1,oracle_target_val_weighted_f1,training_device,0.027456328385041834,0.05926022206968848,0.21735859948544467,0,18
+oracle WF1,oracle_target_val_weighted_f1,evaluation_device,0.0,1.3677854747645096e-06,1.6192113520885343e-05,16,18
+WF1 source test: SD over the 5 seeds of the shared start (yardstick),source_test_weighted_f1,"seed (shared start, MPS)",0.047360557943314646,0.04571786918249671,0.07787022135707587,,18
+WF1 target test: SD over the 5 seeds of the shared start (yardstick),target_test_weighted_f1,"seed (shared start, MPS)",0.05639567610953523,0.062214936117537714,0.2258155697433195,,18
+relative parameter distance,relative_parameter_distance,training_device,0.19981350810469684,0.27113957730116406,0.5403817059512795,,18
+target test prediction agreement,target_test_prediction_agreement,training_device,0.8548387096774194,0.8238127772007253,0.9844505874222529,,18
+source test prediction agreement,source_test_prediction_agreement,training_device,0.9020485452759122,0.909135316284756,0.9871794871794872,,18
+mps rerun vs stored stage2 agreement,mps_rerun_vs_stored_stage2_agreement,training_device,1.0,1.0,1.0,,18
+"DEV classifier learning rate equal (CUDA model, MPS model)",dev_lr,training_device,,,,17,18
+"DEV with the same sign (CUDA model, MPS model)",dev_risk,training_device,,,,13,18

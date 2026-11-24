@@ -1,0 +1,7 @@
+{
+ "config": "configs/hp_search_cross_dataset.json",
+ "config_sha256": "fc6392d5bec5207ef950c4a498ddbfb18c88748cd5c865b7d561852a82eeb9a4",
+ "epochs": 30,
+ "repository_commit": "06d1fd655d48aa3aff9c92c568ea84599c891089",
+ "created_utc": "2026-11-22T20:47:35.151053+00:00"
+}
