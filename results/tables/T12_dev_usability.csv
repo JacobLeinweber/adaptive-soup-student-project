@@ -1,0 +1,31 @@
+study,variant,label,criterion,value,met
+T7,dev_ce_adatime,"DEV, CE, AdaTime (old)","1 mean weight in [0.5, 2] in >= 80 % of the runs (run x seed)",0.464,no
+T7,dev_ce_adatime,"DEV, CE, AdaTime (old)",2 DEV never negative (run x seed),"220 negative, 16 not computable",no
+T7,dev_ce_adatime,"DEV, CE, AdaTime (old)",3 same choice for >= 4 of 5 seeds in every selection task,14 of 39 tasks (group tasks: 1 of 3),no
+T7,dev_ce_adatime,"DEV, CE, AdaTime (old)",4 mean Spearman with the oracle (target val) >= SRC,"0.006 vs SRC CE 0.276, SRC macro-F1 0.382",no
+T7,dev_ce_adatime,"DEV, CE, AdaTime (old)",usable (all four met),,no
+T7,dev_ce_guarded,"DEV, CE, eta guarded (corrected)","1 mean weight in [0.5, 2] in >= 80 % of the runs (run x seed)",0.464,no
+T7,dev_ce_guarded,"DEV, CE, eta guarded (corrected)",2 DEV never negative (run x seed),"197 negative, 0 not computable",no
+T7,dev_ce_guarded,"DEV, CE, eta guarded (corrected)",3 same choice for >= 4 of 5 seeds in every selection task,17 of 39 tasks (group tasks: 1 of 3),no
+T7,dev_ce_guarded,"DEV, CE, eta guarded (corrected)",4 mean Spearman with the oracle (target val) >= SRC,"0.056 vs SRC CE 0.276, SRC macro-F1 0.382",no
+T7,dev_ce_guarded,"DEV, CE, eta guarded (corrected)",usable (all four met),,no
+T7,dev_01_guarded,"DEV, 0-1 error, eta guarded","1 mean weight in [0.5, 2] in >= 80 % of the runs (run x seed)",0.464,no
+T7,dev_01_guarded,"DEV, 0-1 error, eta guarded",2 DEV never negative (run x seed),"178 negative, 0 not computable",no
+T7,dev_01_guarded,"DEV, 0-1 error, eta guarded",3 same choice for >= 4 of 5 seeds in every selection task,18 of 39 tasks (group tasks: 1 of 3),no
+T7,dev_01_guarded,"DEV, 0-1 error, eta guarded",4 mean Spearman with the oracle (target val) >= SRC,"0.108 vs SRC CE 0.276, SRC macro-F1 0.382",no
+T7,dev_01_guarded,"DEV, 0-1 error, eta guarded",usable (all four met),,no
+T10,dev_ce_adatime,"DEV, CE, AdaTime (old)","1 mean weight in [0.5, 2] in >= 80 % of the runs (run x seed)",0.499,no
+T10,dev_ce_adatime,"DEV, CE, AdaTime (old)",2 DEV never negative (run x seed),"2046 negative, 292 not computable",no
+T10,dev_ce_adatime,"DEV, CE, AdaTime (old)",3 same choice for >= 4 of 5 seeds in every selection task,5 of 21 tasks (group tasks: 1 of 3),no
+T10,dev_ce_adatime,"DEV, CE, AdaTime (old)",4 mean Spearman with the oracle (target val) >= SRC,"0.079 vs SRC CE 0.175, SRC macro-F1 0.312",no
+T10,dev_ce_adatime,"DEV, CE, AdaTime (old)",usable (all four met),,no
+T10,dev_ce_guarded,"DEV, CE, eta guarded (corrected)","1 mean weight in [0.5, 2] in >= 80 % of the runs (run x seed)",0.499,no
+T10,dev_ce_guarded,"DEV, CE, eta guarded (corrected)",2 DEV never negative (run x seed),"1704 negative, 5 not computable",no
+T10,dev_ce_guarded,"DEV, CE, eta guarded (corrected)",3 same choice for >= 4 of 5 seeds in every selection task,5 of 21 tasks (group tasks: 1 of 3),no
+T10,dev_ce_guarded,"DEV, CE, eta guarded (corrected)",4 mean Spearman with the oracle (target val) >= SRC,"0.007 vs SRC CE 0.175, SRC macro-F1 0.312",no
+T10,dev_ce_guarded,"DEV, CE, eta guarded (corrected)",usable (all four met),,no
+T10,dev_01_guarded,"DEV, 0-1 error, eta guarded","1 mean weight in [0.5, 2] in >= 80 % of the runs (run x seed)",0.499,no
+T10,dev_01_guarded,"DEV, 0-1 error, eta guarded",2 DEV never negative (run x seed),"1662 negative, 5 not computable",no
+T10,dev_01_guarded,"DEV, 0-1 error, eta guarded",3 same choice for >= 4 of 5 seeds in every selection task,10 of 21 tasks (group tasks: 2 of 3),no
+T10,dev_01_guarded,"DEV, 0-1 error, eta guarded",4 mean Spearman with the oracle (target val) >= SRC,"0.088 vs SRC CE 0.175, SRC macro-F1 0.312",no
+T10,dev_01_guarded,"DEV, 0-1 error, eta guarded",usable (all four met),,no
