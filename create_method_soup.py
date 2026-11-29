@@ -43,19 +43,20 @@ def average_state_dicts(state_dicts: list[dict]) -> dict:
     return soup_state_dict
 
 
-def create_soups(methods: list[str], results_root: Path, output_folder_name: str) -> None:
+def create_soups(methods: list[str], results_root: Path, output_folder_name: str,
+                 seeds: tuple[int, ...] = SEEDS, transfers=TRANSFERS) -> None:
     print(f"=== Scanning Results Directory: {results_root.resolve()} ===")
     print(f"=== Target Methods: {methods} ===")
-    print(f"=== Target Seeds: {SEEDS} ===")
-    print(f"=== Total Transfers to Check: {len(TRANSFERS)} ==-\n")
+    print(f"=== Target Seeds: {seeds} ===")
+    print(f"=== Total Transfers to Check: {len(transfers)} ==-\n")
     
-    transfer_names = [t.name for t in TRANSFERS]
     success_count = 0
     
-    for seed in SEEDS:
+    for seed in seeds:
         seed_dir_name = f"seed_{seed}"
         
-        for transfer_name in transfer_names:
+        for transfer in transfers:
+            transfer_name = transfer.name
             state_dicts = []
             missing = False
             
