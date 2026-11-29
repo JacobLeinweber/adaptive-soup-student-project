@@ -43,6 +43,9 @@ From the supervisor's code we use the list of transfers (`src/training/experimen
 | `run_shared_init.py` | Shared starting point (since meeting 3): seeds 100, 445, 545, 881 × 12 transfers × the three methods and their controls, every run from the supplied seed-52 source-only model (`--init shared` of the three run scripts); stops after three failed runs in a row. |
 | `make_shared_init_tables.py` | The start per seed next to the shared start: reads the T3 and T8 tables of both starts and writes `T11_*.csv`; checks that the seed-52 rows agree. |
 | `make_figures.py` | Figures and `project_docs/results.md`, built only from tables: the main part from `results/shared_init/tables/*.csv` (shared start), the sensitivity, the previous variant and its domain probe from `results/tables/*.csv`; adds the sections of `make_sensitivity_figures.py` and `make_soup_figures.py` (when their tables exist) and of `make_shared_init_figures.py` (previous variant). Every figure keeps a fixed number. |
+| `run_iterative_soup.py` | Iterative weighted soup; select merging every epoch or every mini-batch with `--merge-frequency`, and set the normalized ingredient proportions with `--weights`. |
+| `run_hp_soup_experiment.py` | Selects the best-SRC hyperparameters from the completed cross-dataset search, trains the three standalone models, creates a final-checkpoint soup and both iterative soups, evaluates them and compiles comparison tables. |
+| `make_hp_soup_tables.py` | Scores the hyperparameter-tuned models and soups, writing comparable `T9_*.csv` tables. |
 
 The run scripts open target data only as windows; they never open the label file of the target. The table scripts read the target labels, after all training has finished.
 
@@ -67,6 +70,8 @@ Run from the repository root, in this order. Every run script skips finished run
 | 11 | `nohup caffeinate -is python run_shared_init.py --device mps >> logs/shared_init/run.log 2>&1 < /dev/null &` | 288 | 6.9 h (macOS 27.2.1; see `runs_log.md`) |
 | 12 | `python run_soup.py --all --init shared` | 240 soups, 120 ensembles | about 12 min wall time on MPS (no training) |
 | 13 | `python make_dsan_tables.py --init shared`, `python make_soup_tables.py --init shared`, `python make_shared_init_tables.py`, then step 10 again | | under a minute each |
+| 11 | `python run_hp_soup_experiment.py --device mps` | 5 seeds × 6 transfers; tuned individual models and three soups | depends on device |
+| 12 | `python make_hp_soup_tables.py` | | under a minute |
 
 Useful options of the run scripts: `--transfer <name>` instead of `--all`, `--seeds 52 100`, `--control` (only a control; see `--help` of each script, Deep CORAL has two controls), `--device cuda`, `--output-dir <folder>` (for tests outside `results/`), `--overwrite`.
 
@@ -86,12 +91,15 @@ results/
 ├── dsan_lambda0_target_pass/seed_<seed>/<transfer>/
 ├── paper_convention/<method>/x<factor>/seed_52/<transfer>/   alignment-weight sensitivity, and control/seed_52/<transfer>/
 ├── soup/<soup_methods|soup_controls>/<bn_avg|bn_target>/seed_<seed>/<transfer>/
+├── hp_tuned/<deep_coral|dann|dsan|soup_final|iterative_soup|iterative_soup_minibatch>/seed_<seed>/<transfer>/
 ├── ensemble/<methods|controls>/seed_<seed>/<transfer>/
 ├── source_val_predictions/<branch>/seed_<seed>/<transfer>/   source-val predictions of the phase-2 branches, for SRC
 ├── shared_init/                                      shared starting point: the same layout (runs of seeds 100–881;
 │                                                     soup/, ensemble/, source_val_predictions/ of all five seeds; tables/)
 └── tables/                                           all CSV tables
 ```
+
+The tuned experiment reads the finished hyperparameter-search results and source-only checkpoints. For seeds other than 52, train the source-only models first. Its default soup weights are uniform; use `--weights <coral> <dann> <dsan>` to choose another proportion.
 
 A soup folder holds `model_last.pt` (local only), `config.json` and `predictions/<split>.npz` for `source_val`, `source_test`, `target_train`, `target_val` and `target_test`; `source_val.npz` also holds the logits. An ensemble folder holds the same without a checkpoint; its `source_val.npz` holds the mean probabilities. The `config.json` of a soup lists every ingredient with path, SHA-256, start checkpoint and code commit, the start checkpoint, the averaging rule, the batch-normalisation variant (with batch size, number of batches and order of the re-estimation), the seconds of each step and the code commit.
 
