@@ -1,4 +1,9 @@
-"""Score the tuned models and soups, then write comparable T9 CSV tables."""
+"""Score the tuned models and soups, then write comparable T9 CSV tables.
+
+--tuned-dir names the result folder below --results-dir: hp_tuned (SRC-CE selection,
+tables in results/tables/) or e.g. hp_tuned_dev_risk (tables in results/hp_tuned_dev_risk/tables/,
+so the T9 tables of the SRC-CE selection are not overwritten).
+"""
 from __future__ import annotations
 
 import argparse
@@ -22,15 +27,17 @@ from uda.evaluation import (
 )
 from uda.runs import SEEDS, source_only_dir
 
-VARIANTS = (
-    "baseline",
-    "hp_tuned/deep_coral",
-    "hp_tuned/dann",
-    "hp_tuned/dsan",
-    "hp_tuned/soup_final",
-    "hp_tuned/iterative_soup",
-    "hp_tuned/iterative_soup_minibatch",
-)
+DEFAULT_TUNED_DIR = "hp_tuned"
+TUNED_VARIANTS = ("deep_coral", "dann", "dsan", "soup_final", "iterative_soup", "iterative_soup_minibatch")
+
+
+def variants(tuned_dir: str = DEFAULT_TUNED_DIR) -> tuple[str, ...]:
+    return ("baseline", *(f"{tuned_dir}/{name}" for name in TUNED_VARIANTS))
+
+
+def tables_dir(results_root: Path, tuned_dir: str = DEFAULT_TUNED_DIR) -> Path:
+    """results/tables for the SRC-CE selection (T9), results/<tuned_dir>/tables otherwise."""
+    return results_root / "tables" if tuned_dir == DEFAULT_TUNED_DIR else results_root / tuned_dir / "tables"
 
 
 def run_dir(results_root: Path, variant: str, transfer: Transfer, seed: int) -> Path:
@@ -39,12 +46,13 @@ def run_dir(results_root: Path, variant: str, transfer: Transfer, seed: int) -> 
     return results_root / variant / f"seed_{seed}" / transfer.name
 
 
-def summary_rows(scores: dict, transfers: tuple[Transfer, ...], seeds: tuple[int, ...]) -> list[list]:
+def summary_rows(scores: dict, transfers: tuple[Transfer, ...], seeds: tuple[int, ...],
+                 tuned_dir: str = DEFAULT_TUNED_DIR) -> list[list]:
     scopes = [("transfer", transfer.family, transfer.name, [transfer.name]) for transfer in transfers]
     scopes.append(("group", "cross_dataset", "cross_dataset", [transfer.name for transfer in transfers]))
     rows = []
     for kind, family, name, members in scopes:
-        for variant in VARIANTS:
+        for variant in variants(tuned_dir):
             row = [kind, family, name, variant, len(members), len(seeds)]
             for metric in ("weighted_f1", "macro_f1", "accuracy", "balanced_accuracy"):
                 per_seed = [
@@ -59,12 +67,16 @@ def summary_rows(scores: dict, transfers: tuple[Transfer, ...], seeds: tuple[int
     return rows
 
 
-def compile_results(results_root: Path, transfers: tuple[Transfer, ...], seeds: tuple[int, ...]) -> None:
-    tables = check_output_dir(results_root / "tables")
+def compile_results(results_root: Path, transfers: tuple[Transfer, ...], seeds: tuple[int, ...],
+                    tuned_dir: str = DEFAULT_TUNED_DIR) -> None:
+    if not tuned_dir or Path(tuned_dir).name != tuned_dir:
+        raise ValueError(f"--tuned-dir must be a single folder name below the results folder: {tuned_dir!r}")
+    variant_names = variants(tuned_dir)
+    tables = check_output_dir(tables_dir(results_root, tuned_dir))
     tables.mkdir(parents=True, exist_ok=True)
     missing = [
         str(run_dir(results_root, variant, transfer, seed))
-        for transfer in transfers for seed in seeds for variant in VARIANTS
+        for transfer in transfers for seed in seeds for variant in variant_names
         if variant != "baseline" and not (run_dir(results_root, variant, transfer, seed) / "config.json").is_file()
     ]
     if missing:
@@ -75,7 +87,7 @@ def compile_results(results_root: Path, transfers: tuple[Transfer, ...], seeds: 
         labels = true_labels(transfer)
         class_names = [name for name, _ in sorted(load_label_map(transfer).items(), key=lambda item: item[1])]
         for seed in seeds:
-            for variant in VARIANTS:
+            for variant in variant_names:
                 directory = run_dir(results_root, variant, transfer, seed)
                 supplied = variant == "baseline" and seed == SEED
                 result = score_baseline(transfer, labels) if supplied else score_run(directory, transfer, labels)
@@ -115,7 +127,7 @@ def compile_results(results_root: Path, transfers: tuple[Transfer, ...], seeds: 
         ["scope", "family", "name", "variant", "n_transfers", "n_seeds",
          *(f"{metric}_{stat}" for metric in ("weighted_f1", "macro_f1", "accuracy", "balanced_accuracy")
            for stat in ("mean", "sd"))],
-        summary_rows(scores, transfers, seeds),
+        summary_rows(scores, transfers, seeds, tuned_dir),
     )
     write_csv(
         tables / "T9_per_class_f1_target_test.csv",
@@ -129,7 +141,7 @@ def compile_results(results_root: Path, transfers: tuple[Transfer, ...], seeds: 
     )
     write_csv(tables / "T9_costs_per_run.csv", [*key, "device", "train_seconds"], costs)
     per_variant = []
-    for variant in VARIANTS:
+    for variant in variant_names:
         seconds = [
             float(row[-1]) for row in costs
             if row[3] == variant and row[-1] not in ("", None)
@@ -153,9 +165,11 @@ def main() -> None:
     parser.add_argument("--transfers", nargs="+", choices=[t.name for t in TRANSFERS if t.family == "cross_dataset"],
                         default=[t.name for t in TRANSFERS if t.family == "cross_dataset"])
     parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=list(SEEDS))
+    parser.add_argument("--tuned-dir", default=DEFAULT_TUNED_DIR,
+                        help="result folder below --results-dir, e.g. hp_tuned_dev_risk (default: hp_tuned)")
     args = parser.parse_args()
     transfers = tuple(t for t in TRANSFERS if t.name in args.transfers)
-    compile_results(args.results_dir, transfers, tuple(args.seeds))
+    compile_results(args.results_dir, transfers, tuple(args.seeds), args.tuned_dir)
 
 
 if __name__ == "__main__":

@@ -1,10 +1,13 @@
-"""Run the best-SRC cross-dataset models and compare final, epoch, and mini-batch soups.
+"""Run the selected cross-dataset models and compare final, epoch, and mini-batch soups.
 
-The selected hyperparameters minimize mean source-validation cross-entropy over the six
-cross-dataset transfers in results/hp_search/cross_dataset_seed52/criteria.csv.
+The selected hyperparameters minimize the mean of one selection criterion over the six
+cross-dataset transfers in results/hp_search/cross_dataset_seed52/criteria.csv:
+src_ce (source-validation cross-entropy, default, results/hp_tuned/) or dev_risk
+(AdaTime's original DEV risk, results/hp_tuned_dev_risk/).
 
 Example:
     python run_hp_soup_experiment.py --device mps
+    python run_hp_soup_experiment.py --device cuda --selection-criterion dev_risk
 """
 from __future__ import annotations
 
@@ -47,12 +50,35 @@ from uda.runs import (
 METHODS = ("deep_coral", "dann", "dsan")
 CROSS_DATASET_TRANSFERS = tuple(transfer for transfer in TRANSFERS if transfer.family == "cross_dataset")
 DEFAULT_CRITERIA = ROOT / "results" / "hp_search" / "cross_dataset_seed52" / "criteria.csv"
-TUNED_ROOT_NAME = "hp_tuned"
+SELECTION_CRITERIA = {
+    "src_ce": "source-validation cross-entropy",
+    "dev_risk": "DEV risk (AdaTime's original deep embedded validation)",
+}
+DEFAULT_SELECTION_CRITERION = "src_ce"
 SOUP_WEIGHTS = [1 / 3, 1 / 3, 1 / 3]
 
 
-def select_hyperparameters(criteria_path: Path) -> dict[str, dict[str, float]]:
-    """Choose one complete search combination per method using the documented SRC-CE objective."""
+def tuned_root_name(criterion: str) -> str:
+    """Result folder below results/: hp_tuned for src_ce (T9), hp_tuned_<criterion> otherwise."""
+    if criterion not in SELECTION_CRITERIA:
+        raise ValueError(f"Unknown selection criterion: {criterion}")
+    return "hp_tuned" if criterion == DEFAULT_SELECTION_CRITERION else f"hp_tuned_{criterion}"
+
+
+def selection_rule(criterion: str) -> str:
+    return f"minimize mean {SELECTION_CRITERIA[criterion]} across all six cross-dataset transfers"
+
+
+def select_hyperparameters(
+    criteria_path: Path, criterion: str = DEFAULT_SELECTION_CRITERION,
+) -> dict[str, dict[str, float]]:
+    """Choose one complete search combination per method by the smallest mean of `criterion`.
+
+    Only combinations with a result for each of the six cross-dataset transfers, finite
+    training losses and outputs and a finite mean are ranked; ties go to the lower ID.
+    """
+    if criterion not in SELECTION_CRITERIA:
+        raise ValueError(f"Unknown selection criterion: {criterion}")
     grouped: dict[str, dict[int, list[dict[str, str]]]] = {method: {} for method in METHODS}
     with criteria_path.open(newline="", encoding="utf-8-sig") as handle:
         for row in csv.DictReader(handle):
@@ -77,18 +103,21 @@ def select_hyperparameters(criteria_path: Path) -> dict[str, dict[str, float]]:
             }
             if any(len(value) != 1 for value in values.values()):
                 raise ValueError(f"{method} combination {combination_id} has different settings by transfer")
-            mean_src_ce = float(np.mean([float(row["src_ce"]) for row in rows]))
-            if not np.isfinite(mean_src_ce):
+            try:
+                mean_value = float(np.mean([float(row[criterion]) for row in rows]))
+            except ValueError:
                 continue
-            ranked.append((mean_src_ce, combination_id, values))
+            if not np.isfinite(mean_value):
+                continue
+            ranked.append((mean_value, combination_id, values, rows[0]["origin"]))
         if not ranked:
             raise ValueError(f"No complete finite cross-dataset combinations found for {method} in {criteria_path}")
-        mean_src_ce, combination_id, values = min(ranked, key=lambda item: (item[0], item[1]))
+        mean_value, combination_id, values, origin = min(ranked, key=lambda item: (item[0], item[1]))
         selected[method] = {
             "combination": combination_id,
-            "origin": rows[0]["origin"],
-            "selection_metric": "mean src_ce over all six cross-dataset transfers (minimize)",
-            "mean_src_ce": mean_src_ce,
+            "origin": origin,
+            "selection_metric": f"mean {criterion} over all six cross-dataset transfers (minimize)",
+            f"mean_{criterion}": mean_value,
             **{key: next(iter(value)) for key, value in values.items()},
         }
     return selected
@@ -114,8 +143,9 @@ def train_tuned_model(
     device: torch.device,
     commit: str,
     overwrite: bool,
+    criterion: str = DEFAULT_SELECTION_CRITERION,
 ) -> None:
-    out = results_root / TUNED_ROOT_NAME / method / f"seed_{seed}" / transfer.name
+    out = results_root / tuned_root_name(criterion) / method / f"seed_{seed}" / transfer.name
     checkpoint = source_only_checkpoint(transfer, seed)
     checkpoint_hash = sha256(checkpoint)
     complete = is_complete(out, SPLITS) and (method != "dann" or (out / "discriminator_last.pt").is_file())
@@ -181,7 +211,7 @@ def train_tuned_model(
     if sha256(checkpoint) != checkpoint_hash:
         raise RuntimeError(f"The source-only checkpoint changed: {checkpoint}")
     write_json(out / "config.json", {
-        "method": f"hp_tuned_{method}",
+        "method": f"{tuned_root_name(criterion)}_{method}",
         "transfer": transfer.name, "family": transfer.family,
         "source": transfer.source, "target": transfer.target, "label_map": label_map, "seed": seed,
         "init_checkpoint": str(checkpoint.relative_to(ROOT)), "init_checkpoint_sha256": checkpoint_hash,
@@ -189,7 +219,7 @@ def train_tuned_model(
         "selected_combination": int(parameters["combination"]),
         "combination_origin": parameters["origin"],
         "selection_metric": parameters["selection_metric"],
-        "selection_mean_src_ce": parameters["mean_src_ce"],
+        f"selection_mean_{criterion}": parameters[f"mean_{criterion}"],
         "learning_rate": combination.learning_rate,
         "source_ce_weight": combination.source_ce_weight,
         "alignment_weight": combination.alignment_weight,
@@ -211,8 +241,10 @@ def evaluate_final_soup(
     selection: dict[str, dict[str, float]],
     commit: str,
     overwrite: bool,
+    criterion: str = DEFAULT_SELECTION_CRITERION,
 ) -> None:
-    out = results_root / TUNED_ROOT_NAME / "soup_final" / f"seed_{seed}" / transfer.name
+    tuned_name = tuned_root_name(criterion)
+    out = results_root / tuned_name / "soup_final" / f"seed_{seed}" / transfer.name
     checkpoint = source_only_checkpoint(transfer, seed)
     init_hash = sha256(checkpoint)
     soup_checkpoint = out / "model_last.pt"
@@ -246,7 +278,7 @@ def evaluate_final_soup(
         "source": transfer.source, "target": transfer.target, "label_map": label_map, "seed": seed,
         "init_checkpoint": str(checkpoint.relative_to(ROOT)), "init_checkpoint_sha256": init_hash,
         "checkpoint_sha256": sha256(soup_checkpoint),
-        "ingredients": [f"{TUNED_ROOT_NAME}/{method}" for method in METHODS],
+        "ingredients": [f"{tuned_name}/{method}" for method in METHODS],
         "ingredient_weights": SOUP_WEIGHTS,
         "ingredient_hyperparameters": selection,
         "averaging": "uniform arithmetic mean of the three final predictor state_dicts",
@@ -265,15 +297,18 @@ def run_experiment(
     results_root: Path,
     device: torch.device,
     overwrite: bool,
+    criterion: str = DEFAULT_SELECTION_CRITERION,
 ) -> None:
-    selection = select_hyperparameters(criteria_path)
+    selection = select_hyperparameters(criteria_path, criterion)
     parameters = method_parameters(selection)
     commit = clean_commit()
     experiment_root = check_output_dir(results_root)
-    selection_path = experiment_root / TUNED_ROOT_NAME / "selection.json"
+    tuned_name = tuned_root_name(criterion)
+    selection_path = experiment_root / tuned_name / "selection.json"
     write_json(selection_path, {
         "criteria_file": str(criteria_path.relative_to(ROOT)) if criteria_path.is_relative_to(ROOT) else str(criteria_path),
-        "selection_rule": "minimize mean source-validation cross-entropy across all six cross-dataset transfers",
+        "selection_criterion": criterion,
+        "selection_rule": selection_rule(criterion),
         "hyperparameters": selection,
         "iterative_soup_weights": weights,
         "seeds": list(seeds),
@@ -285,28 +320,29 @@ def run_experiment(
             for method in METHODS:
                 train_tuned_model(
                     transfer, seed, method, selection[method], experiment_root, device, commit, overwrite,
+                    criterion,
                 )
 
     create_soups(
-        [f"{TUNED_ROOT_NAME}/{method}" for method in METHODS],
+        [f"{tuned_name}/{method}" for method in METHODS],
         experiment_root,
-        f"{TUNED_ROOT_NAME}/soup_final",
+        f"{tuned_name}/soup_final",
         seeds,
         transfers,
     )
     for seed in seeds:
         for transfer in transfers:
-            soup_checkpoint = experiment_root / TUNED_ROOT_NAME / "soup_final" / f"seed_{seed}" / transfer.name / "model_last.pt"
+            soup_checkpoint = experiment_root / tuned_name / "soup_final" / f"seed_{seed}" / transfer.name / "model_last.pt"
             if not soup_checkpoint.is_file():
                 raise FileNotFoundError(f"Final soup checkpoint was not created: {soup_checkpoint}")
-            evaluate_final_soup(transfer, seed, experiment_root, device, selection, commit, overwrite)
+            evaluate_final_soup(transfer, seed, experiment_root, device, selection, commit, overwrite, criterion)
             for frequency in ("epoch", "minibatch"):
                 run_iterative_soup_one(
-                    transfer, seed, weights, experiment_root / TUNED_ROOT_NAME, device, overwrite,
+                    transfer, seed, weights, experiment_root / tuned_name, device, overwrite,
                     frequency, parameters,
                 )
 
-    compile_results(experiment_root, transfers, seeds)
+    compile_results(experiment_root, transfers, seeds, tuned_name)
     if clean_commit() != commit:
         raise RuntimeError("The code commit changed while the hyperparameter soup experiments were running")
 
@@ -320,6 +356,9 @@ def main() -> None:
                         help="Relative [deep_coral, dann, dsan] soup weights; default is uniform")
     parser.add_argument("--criteria", type=Path, default=DEFAULT_CRITERIA,
                         help="completed hyperparameter-search criteria.csv")
+    parser.add_argument("--selection-criterion", choices=tuple(SELECTION_CRITERIA), default=DEFAULT_SELECTION_CRITERION,
+                        help="criteria.csv column whose mean over the six transfers is minimized: src_ce writes to "
+                             "results/hp_tuned/ (T9), dev_risk to results/hp_tuned_dev_risk/")
     parser.add_argument("--results-dir", type=Path, default=ROOT / "results")
     parser.add_argument("--device", default="mps")
     parser.add_argument("--overwrite", action="store_true")
@@ -338,7 +377,7 @@ def main() -> None:
     transfers = tuple(transfer for transfer in CROSS_DATASET_TRANSFERS if transfer.name in args.transfers)
     run_experiment(
         transfers, tuple(args.seeds), weights, args.criteria, args.results_dir,
-        torch.device(args.device), args.overwrite,
+        torch.device(args.device), args.overwrite, args.selection_criterion,
     )
 
 
