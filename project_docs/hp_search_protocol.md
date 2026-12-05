@@ -88,6 +88,24 @@ Criteria in `result.json` (and in `criteria.csv`, one row per finished run):
 
 Target test appears only in `report_only.json` and `report_only_target.csv` and is never used to choose a combination, a method or a run. Training receives target windows only.
 
+## Hyperparameters selected for the iterative-soup experiment
+
+The follow-up experiment uses one search combination per method, shared across the six cross-dataset transfers. `run_hp_soup_experiment.py` reads `results/hp_search/cross_dataset_seed52/criteria.csv` (also included in `hp_search_results_20261123_0639.zip`) and applies this rule:
+
+1. For each method and combination, require one result for each of the six cross-dataset transfers and finite training losses and outputs.
+2. Compute the unweighted mean of `src_ce` across those six rows. `src_ce` is source-validation cross-entropy, so this selection uses source labels only; it does not rank by the few-shot, oracle target-validation, or target-test metrics.
+3. Select the combination with the lowest mean. If means tie, select the lower combination ID.
+
+The selected combinations and their mean `src_ce` values are:
+
+| Method | Combination | Mean source-val CE | Learning rate | Source CE weight | Alignment weight |
+|---|---:|---:|---:|---:|---:|
+| Deep CORAL | 48 | 0.847465 | 0.01 | 0.5320415501 | 3.0118333802 |
+| DANN | 28 | 1.036225 | 0.01 | 6.3866531929 | 1.01067079798 |
+| DSAN | 83 | 0.880327 | 0.01 | 9.7655151422 | 3.2849397176 |
+
+These are group-level settings, not separate per-transfer optima. The standalone models and both iterative-soup schedules use these same method-specific settings. This is a label-free (with respect to target data) use of the search's predeclared SRC objective; it is distinct from selecting a combination by target performance.
+
 ## Robustness
 
 Before the first run, `run_hp_search.py` checks the Python packages, the device (including a test forward and backward pass), that code and configuration equal the last commit, every input file (size and SHA-256, no Git LFS pointer), the data and checkpoints themselves (shapes, label maps, strict loading, few-shot windows) and the free disk space, and stops with a list of all problems. Each file of a run is written under a temporary name and renamed; `result.json` comes last, so an interrupted run is recognised and redone, and finished runs are skipped when the same command is started again. A failing run is logged in `errors.log` and skipped; the search stops by itself only if the device stops working, the code changes, the disk fills up or 18 runs fail in a row. Progress and the estimated remaining time are printed after every run and written to `progress.json`.

@@ -94,6 +94,20 @@ Computed by one common module on four splits (source test, target train, target 
 - **Output ensemble.** The mean of the softmax outputs of the same three models, each with its own statistics, as a comparison that needs no new weights.
 - **Evaluation.** As for the runs: four splits (plus source validation for SRC), the same metrics, paired differences by transfer and seed. Comparisons: soup minus the mean of its three branches, minus the best branch by SRC, minus the best branch by target test (oracle, marked), minus the baseline, minus the ensemble; soup of the methods minus soup of the controls; `bn_target` minus `bn_avg`.
 
+## Hyperparameter-tuned iterative soup
+
+`run_hp_soup_experiment.py` runs the six cross-dataset transfers. It chooses one combination per method by minimizing mean source-validation cross-entropy over all six transfers in `results/hp_search/cross_dataset_seed52/criteria.csv`; this follows the search's predeclared SRC objective and does not use target labels. The filtering, averaging and tie-break procedure, along with the exact result means, is documented in [hp_search_protocol.md](hp_search_protocol.md). The completed search selected:
+
+| Method | Combination | Learning rate | Source CE weight | Alignment weight |
+|---|---:|---:|---:|---:|
+| Deep CORAL | 48 | 0.01 | 0.53204155 | 3.01183338 |
+| DANN | 28 | 0.01 | 6.38665319 | 1.01067080 |
+| DSAN | 83 | 0.01 | 9.76551514 | 3.28493972 |
+
+These settings are applied both to three separately trained ingredient models and to the corresponding iterative soups. The runner creates a separate final-checkpoint soup through `create_method_soup.py`, then two iterative soups: one merged after every epoch and one merged after each set of three method mini-batch updates. Each iterative merge is broadcast back to all three predictors. Their optimizer states remain separate, as does the DANN discriminator; the discriminator is not part of the soup.
+
+The iterative ingredient proportions are controlled by `--weights` in the order Deep CORAL, DANN, DSAN. The values are normalized; the default `1 1 1` is uniform, and zero-weight ingredients are allowed as long as the total is positive. This option applies to the two iterative soups; the separate final-checkpoint soup remains uniform. For example, `python run_hp_soup_experiment.py --device mps --weights 0.5 0.3 0.2`. The five project seeds are used by default. Results are saved under `results/hp_tuned/`; `make_hp_soup_tables.py` writes comparable `T9_*.csv` tables for the baseline, three tuned models, final-checkpoint soup and both iterative soups. Target labels are read only by this post-training scoring step.
+
 ## The rule "no target labels in training"
 
 Target labels steer neither the loss, nor the choice of a checkpoint, a hyper-parameter or a method. They appear only in the final evaluation. The code enforces this in three ways:

@@ -1,0 +1,162 @@
+"""Score the tuned models and soups, then write comparable T9 CSV tables."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from make_results_tables import write_csv
+from src.training.experiments import Transfer
+from src.training.train_transfer import ROOT
+from src.training.utils import SEED
+from uda.data import check_output_dir, load_label_map
+from uda.evaluation import (
+    METRICS,
+    SPLITS,
+    per_class_f1_and_confusion,
+    score_baseline,
+    score_run,
+    true_labels,
+)
+from uda.runs import SEEDS, source_only_dir
+
+VARIANTS = (
+    "baseline",
+    "hp_tuned/deep_coral",
+    "hp_tuned/dann",
+    "hp_tuned/dsan",
+    "hp_tuned/soup_final",
+    "hp_tuned/iterative_soup",
+    "hp_tuned/iterative_soup_minibatch",
+)
+
+
+def run_dir(results_root: Path, variant: str, transfer: Transfer, seed: int) -> Path:
+    if variant == "baseline":
+        return source_only_dir(transfer, seed)
+    return results_root / variant / f"seed_{seed}" / transfer.name
+
+
+def summary_rows(scores: dict, transfers: tuple[Transfer, ...], seeds: tuple[int, ...]) -> list[list]:
+    scopes = [("transfer", transfer.family, transfer.name, [transfer.name]) for transfer in transfers]
+    scopes.append(("group", "cross_dataset", "cross_dataset", [transfer.name for transfer in transfers]))
+    rows = []
+    for kind, family, name, members in scopes:
+        for variant in VARIANTS:
+            row = [kind, family, name, variant, len(members), len(seeds)]
+            for metric in ("weighted_f1", "macro_f1", "accuracy", "balanced_accuracy"):
+                per_seed = [
+                    np.mean([scores[member, seed, variant]["target_test"][metric] for member in members])
+                    for seed in seeds
+                ]
+                row.extend([
+                    f"{np.mean(per_seed):.6f}",
+                    f"{np.std(per_seed, ddof=1):.6f}" if len(per_seed) > 1 else "",
+                ])
+            rows.append(row)
+    return rows
+
+
+def compile_results(results_root: Path, transfers: tuple[Transfer, ...], seeds: tuple[int, ...]) -> None:
+    tables = check_output_dir(results_root / "tables")
+    tables.mkdir(parents=True, exist_ok=True)
+    missing = [
+        str(run_dir(results_root, variant, transfer, seed))
+        for transfer in transfers for seed in seeds for variant in VARIANTS
+        if variant != "baseline" and not (run_dir(results_root, variant, transfer, seed) / "config.json").is_file()
+    ]
+    if missing:
+        raise SystemExit("Missing tuned runs, no tables written:\n" + "\n".join(missing))
+
+    scores, all_splits, per_class, confusion, costs = {}, [], [], [], []
+    for transfer in transfers:
+        labels = true_labels(transfer)
+        class_names = [name for name, _ in sorted(load_label_map(transfer).items(), key=lambda item: item[1])]
+        for seed in seeds:
+            for variant in VARIANTS:
+                directory = run_dir(results_root, variant, transfer, seed)
+                supplied = variant == "baseline" and seed == SEED
+                result = score_baseline(transfer, labels) if supplied else score_run(directory, transfer, labels)
+                scores[transfer.name, seed, variant] = result
+                config_path = directory / "config.json"
+                config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.is_file() else {}
+                device = config.get("device", "supplied checkpoint")
+                head = [transfer.family, transfer.name, seed, variant]
+                all_splits.extend([
+                    [*head, device, split, result[split]["n_windows"],
+                     *(f"{result[split][metric]:.6f}" for metric in METRICS)]
+                    for split in SPLITS
+                ])
+                with np.load(directory / "predictions" / "target_test.npz") as stored:
+                    f1, matrix = per_class_f1_and_confusion(
+                        labels["target_test"], stored["y_pred"], len(class_names),
+                    )
+                for index, class_name in enumerate(class_names):
+                    per_class.append([
+                        *head, index, class_name, int(matrix[index].sum()), f"{f1[index]:.6f}",
+                    ])
+                    confusion.extend([
+                        [*head, index, class_name, predicted_index, predicted_name,
+                         int(matrix[index, predicted_index])]
+                        for predicted_index, predicted_name in enumerate(class_names)
+                    ])
+                costs.append([*head, device, config.get("train_seconds", "")])
+
+    key = ["family", "transfer", "seed", "variant"]
+    write_csv(
+        tables / "T9_runs_all_splits.csv",
+        [*key, "device", "split", "n_windows", *METRICS],
+        all_splits,
+    )
+    write_csv(
+        tables / "T9_summary_target_test.csv",
+        ["scope", "family", "name", "variant", "n_transfers", "n_seeds",
+         *(f"{metric}_{stat}" for metric in ("weighted_f1", "macro_f1", "accuracy", "balanced_accuracy")
+           for stat in ("mean", "sd"))],
+        summary_rows(scores, transfers, seeds),
+    )
+    write_csv(
+        tables / "T9_per_class_f1_target_test.csv",
+        [*key, "class_index", "class_name", "support", "f1"],
+        per_class,
+    )
+    write_csv(
+        tables / "T9_confusion_target_test.csv",
+        [*key, "true_index", "true_name", "predicted_index", "predicted_name", "count"],
+        confusion,
+    )
+    write_csv(tables / "T9_costs_per_run.csv", [*key, "device", "train_seconds"], costs)
+    per_variant = []
+    for variant in VARIANTS:
+        seconds = [
+            float(row[-1]) for row in costs
+            if row[3] == variant and row[-1] not in ("", None)
+        ]
+        per_variant.append([
+            variant, len(seconds), f"{sum(seconds):.1f}", f"{sum(seconds) / 60:.1f}",
+        ])
+    write_csv(
+        tables / "T9_costs_per_variant.csv",
+        ["variant", "runs_with_duration", "total_seconds", "total_minutes"],
+        per_variant,
+    )
+    print(f"Wrote T9 comparison tables to {tables}", flush=True)
+
+
+def main() -> None:
+    from src.training.experiments import TRANSFERS
+
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--results-dir", type=Path, default=ROOT / "results")
+    parser.add_argument("--transfers", nargs="+", choices=[t.name for t in TRANSFERS if t.family == "cross_dataset"],
+                        default=[t.name for t in TRANSFERS if t.family == "cross_dataset"])
+    parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=list(SEEDS))
+    args = parser.parse_args()
+    transfers = tuple(t for t in TRANSFERS if t.name in args.transfers)
+    compile_results(args.results_dir, transfers, tuple(args.seeds))
+
+
+if __name__ == "__main__":
+    main()
