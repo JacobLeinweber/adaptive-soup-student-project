@@ -24,3 +24,4 @@ results/hp_search/**/*.tmp.*
 
 # Temporary folders of unfinished runs (written there, renamed when complete).
 results/**/*.tmp/
+/results
