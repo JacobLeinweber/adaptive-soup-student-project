@@ -106,6 +106,18 @@ The selected combinations and their mean `src_ce` values are:
 
 These are group-level settings, not separate per-transfer optima. The standalone models and both iterative-soup schedules use these same method-specific settings. This is a label-free (with respect to target data) use of the search's predeclared SRC objective; it is distinct from selecting a combination by target performance.
 
+### Alternative criterion: DEV risk
+
+`--selection-criterion dev_risk` applies the same rule (complete and finite combinations only, smallest mean over the six transfers, lower ID on ties) to the column `dev_risk` instead of `src_ce`. `dev_risk` is AdaTime's original DEV (deep embedded validation, domain classifier seed 52), not the corrected variant for equal weights. It uses source labels and unlabelled target windows only. Results go to `results/hp_tuned_dev_risk/`, its tables to `results/hp_tuned_dev_risk/tables/` (`make_hp_soup_tables.py --tuned-dir hp_tuned_dev_risk`); `src_ce` remains the default and keeps writing to `results/hp_tuned/` and the T9 tables, so T9 stays reproducible. `selection.json` names the criterion.
+
+| Method | Combination | Mean DEV risk | Learning rate | Source CE weight | Alignment weight |
+|---|---:|---:|---:|---:|---:|
+| Deep CORAL | 73 | -30454.77 | 0.001 | 3.9459249963 | 0.4011226466 |
+| DANN | 33 | -124299238.07 | 0.001 | 2.3319460906 | 0.6368426080 |
+| DSAN | 13 | -75.61 | 0.005 | 5.4896427129 | 3.2506241631 |
+
+Caveats: the DEV values are partly strongly negative; with very large importance weights (`dev_weight_max` up to about 10^6) the control-variate term dominates, so the mean over six transfers is driven by single extreme runs (DANN). The DSAN choice depends on the domain-classifier seed. The audit of DEV (T12) describes both points; this run tests the criterion as AdaTime defines it, it is not a recommendation over SRC.
+
 ## Robustness
 
 Before the first run, `run_hp_search.py` checks the Python packages, the device (including a test forward and backward pass), that code and configuration equal the last commit, every input file (size and SHA-256, no Git LFS pointer), the data and checkpoints themselves (shapes, label maps, strict loading, few-shot windows) and the free disk space, and stops with a list of all problems. Each file of a run is written under a temporary name and renamed; `result.json` comes last, so an interrupted run is recognised and redone, and finished runs are skipped when the same command is started again. A failing run is logged in `errors.log` and skipped; the search stops by itself only if the device stops working, the code changes, the disk fills up or 18 runs fail in a row. Progress and the estimated remaining time are printed after every run and written to `progress.json`.
