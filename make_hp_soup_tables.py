@@ -1,8 +1,10 @@
 """Score the tuned models and soups, then write comparable T9 CSV tables.
 
---tuned-dir names the result folder below --results-dir: hp_tuned (SRC-CE selection,
-tables in results/tables/) or e.g. hp_tuned_dev_risk (tables in results/hp_tuned_dev_risk/tables/,
-so the T9 tables of the SRC-CE selection are not overwritten).
+--tuned-dir names the result folder below --results-dir: hp_tuned (SRC-CE selection, default)
+or e.g. hp_tuned_dev_risk. The tables go to results/<tuned-dir>/tables/ (results/hp_tuned/tables/,
+results/hp_tuned_dev_risk/tables/), never to results/tables/: make_figures.py merges every
+T*_runs_all_splits.csv there, and a T9 table would cut its section of the previous variant down to
+these six transfers.
 """
 from __future__ import annotations
 
@@ -36,8 +38,8 @@ def variants(tuned_dir: str = DEFAULT_TUNED_DIR) -> tuple[str, ...]:
 
 
 def tables_dir(results_root: Path, tuned_dir: str = DEFAULT_TUNED_DIR) -> Path:
-    """results/tables for the SRC-CE selection (T9), results/<tuned_dir>/tables otherwise."""
-    return results_root / "tables" if tuned_dir == DEFAULT_TUNED_DIR else results_root / tuned_dir / "tables"
+    """results/<tuned_dir>/tables for every selection, kept out of results/tables (see the module docstring)."""
+    return results_root / tuned_dir / "tables"
 
 
 def run_dir(results_root: Path, variant: str, transfer: Transfer, seed: int) -> Path:

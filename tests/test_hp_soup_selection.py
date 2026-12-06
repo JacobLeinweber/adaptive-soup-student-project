@@ -94,7 +94,7 @@ class SelectionRuleTests(unittest.TestCase):
         self.assertEqual(tuned_root_name("src_ce"), "hp_tuned")
         self.assertEqual(tuned_root_name("dev_risk"), "hp_tuned_dev_risk")
         root = Path("results")
-        self.assertEqual(tables_dir(root, "hp_tuned"), root / "tables")
+        self.assertEqual(tables_dir(root, "hp_tuned"), root / "hp_tuned" / "tables")
         self.assertEqual(tables_dir(root, "hp_tuned_dev_risk"), root / "hp_tuned_dev_risk" / "tables")
         self.assertEqual(variants("hp_tuned_dev_risk")[1], "hp_tuned_dev_risk/deep_coral")
 
