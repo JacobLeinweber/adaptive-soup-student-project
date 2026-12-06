@@ -19,7 +19,9 @@ If the tables of the alignment-weight sensitivity (T7_*.csv, seed 52) exist, mak
 figures 7 to 9 and its own section. If the stage-3 tables of the shared start exist, make_soup_figures.py adds
 figures 10 to 12 and its section. make_shared_init_figures.py adds the section on the previous variant with
 figures 13 to 15 (old against new); figure 4 follows in the same section. If the tables of the hyperparameter
-search (T10_*.csv) exist, make_hp_search_figures.py adds figures 16 to 19 and its section after that. The figure
+search (T10_*.csv) exist, make_hp_search_figures.py adds figures 16 to 19 and its section after that. If the T9
+tables of the tuned runs chosen by SRC (results/hp_tuned/tables/) and by DEV (results/hp_tuned_dev_risk/tables/)
+exist, make_hp_soup_heatmaps.py adds the heatmaps, figures 20 to 23, and its section. The figure
 numbers are fixed (FIGURE_NUMBERS), because the meeting-3 brief refers to them.
 
 All values are on the target test split unless stated otherwise. A group value (for example
@@ -50,7 +52,7 @@ SUPPLIED_SEED = 52  # seed of the supplied source-only checkpoints, the shared s
 PREVIOUS_SECTION = "Previous variant: own starting point per seed"
 # A figure keeps its number when the page changes, because the meeting-3 brief refers to figures by number.
 FIGURE_NUMBERS = {"groups": 1, "paired": 2, "heatmap": 3, "probe": 4, "confusion": 5, "costs": 6,
-                  "sensitivity": 7, "soup": 10, "comparison": 13, "hp_search": 16}
+                  "sensitivity": 7, "soup": 10, "comparison": 13, "hp_search": 16, "hp_soup": 20}
 
 CONTROL_SUFFIX = "lambda0_target_pass"  # a control: alignment weight 0, target windows still pass through the model
 BASELINE = "baseline"
@@ -580,6 +582,10 @@ def main() -> None:
     if (TABLES / "T10_selection_summary.csv").is_file():
         from make_hp_search_figures import hp_search_section  # imports helpers of this module
         extra = [*extra, *hp_search_section(first_figure=FIGURE_NUMBERS["hp_search"])]
+    if all((ROOT / path).is_file() for path in ("results/hp_tuned/tables/T9_runs_all_splits.csv",
+                                                "results/hp_tuned_dev_risk/tables/T9_runs_all_splits.csv")):
+        from make_hp_soup_heatmaps import hp_soup_section  # imports helpers of this module
+        extra = [*extra, *hp_soup_section(first_figure=FIGURE_NUMBERS["hp_soup"])]
     results_page(results, figures, confusion_variants, trained_again(results, previous), extra)
 
 

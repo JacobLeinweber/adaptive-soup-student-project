@@ -1,0 +1,43 @@
+model,transfer,n_seeds,n_collapsed,collapsed_seeds,min_source_test_weighted_f1
+baseline,PAMAP2_to_RealWorld,5,0,,0.852353
+baseline,RealWorld_to_PAMAP2,5,0,,0.781128
+baseline,PAMAP2_to_MHEALTH,5,0,,0.852353
+baseline,MHEALTH_to_PAMAP2,5,0,,0.798919
+baseline,RealWorld_to_MHEALTH,5,0,,0.781128
+baseline,MHEALTH_to_RealWorld,5,0,,0.861215
+deep_coral,PAMAP2_to_RealWorld,5,0,,0.929685
+deep_coral,RealWorld_to_PAMAP2,5,0,,0.763111
+deep_coral,PAMAP2_to_MHEALTH,5,0,,0.742285
+deep_coral,MHEALTH_to_PAMAP2,5,0,,0.872151
+deep_coral,RealWorld_to_MHEALTH,5,0,,0.814688
+deep_coral,MHEALTH_to_RealWorld,5,0,,0.807147
+dann,PAMAP2_to_RealWorld,5,0,,0.935616
+dann,RealWorld_to_PAMAP2,5,0,,0.813697
+dann,PAMAP2_to_MHEALTH,5,0,,0.889374
+dann,MHEALTH_to_PAMAP2,5,0,,0.873770
+dann,RealWorld_to_MHEALTH,5,0,,0.764400
+dann,MHEALTH_to_RealWorld,5,0,,0.767122
+dsan,PAMAP2_to_RealWorld,5,0,,0.956748
+dsan,RealWorld_to_PAMAP2,5,0,,0.853819
+dsan,PAMAP2_to_MHEALTH,5,0,,0.951444
+dsan,MHEALTH_to_PAMAP2,5,0,,0.855378
+dsan,RealWorld_to_MHEALTH,5,0,,0.816072
+dsan,MHEALTH_to_RealWorld,5,0,,0.821429
+soup_final,PAMAP2_to_RealWorld,5,0,,0.320336
+soup_final,RealWorld_to_PAMAP2,5,5,52 100 445 545 881,0.060295
+soup_final,PAMAP2_to_MHEALTH,5,3,445 545 881,0.003398
+soup_final,MHEALTH_to_PAMAP2,5,0,,0.483964
+soup_final,RealWorld_to_MHEALTH,5,4,52 445 545 881,0.060295
+soup_final,MHEALTH_to_RealWorld,5,1,100,0.190143
+iterative_soup,PAMAP2_to_RealWorld,5,0,,0.933806
+iterative_soup,RealWorld_to_PAMAP2,5,0,,0.768587
+iterative_soup,PAMAP2_to_MHEALTH,5,0,,0.940040
+iterative_soup,MHEALTH_to_PAMAP2,5,0,,0.833333
+iterative_soup,RealWorld_to_MHEALTH,5,0,,0.743706
+iterative_soup,MHEALTH_to_RealWorld,5,0,,0.833243
+iterative_soup_minibatch,PAMAP2_to_RealWorld,5,0,,0.863827
+iterative_soup_minibatch,RealWorld_to_PAMAP2,5,0,,0.791653
+iterative_soup_minibatch,PAMAP2_to_MHEALTH,5,0,,0.841094
+iterative_soup_minibatch,MHEALTH_to_PAMAP2,5,0,,0.833333
+iterative_soup_minibatch,RealWorld_to_MHEALTH,5,0,,0.741151
+iterative_soup_minibatch,MHEALTH_to_RealWorld,5,0,,0.793514

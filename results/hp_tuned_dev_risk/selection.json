@@ -1,0 +1,54 @@
+{
+  "criteria_file": "results\\hp_search\\cross_dataset_seed52\\criteria.csv",
+  "selection_criterion": "dev_risk",
+  "selection_rule": "minimize mean DEV risk (AdaTime's original deep embedded validation) across all six cross-dataset transfers",
+  "hyperparameters": {
+    "deep_coral": {
+      "combination": 73,
+      "origin": "random",
+      "selection_metric": "mean dev_risk over all six cross-dataset transfers (minimize)",
+      "mean_dev_risk": -30454.772487059116,
+      "learning_rate": 0.001,
+      "source_ce_weight": 3.945924996328309,
+      "alignment_weight": 0.4011226465655544
+    },
+    "dann": {
+      "combination": 33,
+      "origin": "random",
+      "selection_metric": "mean dev_risk over all six cross-dataset transfers (minimize)",
+      "mean_dev_risk": -124299238.07381283,
+      "learning_rate": 0.001,
+      "source_ce_weight": 2.3319460906362983,
+      "alignment_weight": 0.6368426079514223
+    },
+    "dsan": {
+      "combination": 13,
+      "origin": "random",
+      "selection_metric": "mean dev_risk over all six cross-dataset transfers (minimize)",
+      "mean_dev_risk": -75.60950170182188,
+      "learning_rate": 0.005,
+      "source_ce_weight": 5.48964271293941,
+      "alignment_weight": 3.2506241631114037
+    }
+  },
+  "iterative_soup_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "seeds": [
+    52,
+    100,
+    445,
+    545,
+    881
+  ],
+  "transfers": [
+    "PAMAP2_to_RealWorld",
+    "RealWorld_to_PAMAP2",
+    "PAMAP2_to_MHEALTH",
+    "MHEALTH_to_PAMAP2",
+    "RealWorld_to_MHEALTH",
+    "MHEALTH_to_RealWorld"
+  ]
+}

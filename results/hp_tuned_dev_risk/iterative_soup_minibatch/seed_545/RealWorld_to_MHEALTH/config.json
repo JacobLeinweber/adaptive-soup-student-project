@@ -1,0 +1,66 @@
+{
+  "method": "iterative_weighted_soup",
+  "transfer": "RealWorld_to_MHEALTH",
+  "family": "cross_dataset",
+  "source": "RealWorld",
+  "target": "MHEALTH",
+  "label_map": {
+    "lying": 0,
+    "sitting": 1,
+    "standing": 2,
+    "walking": 3,
+    "running": 4
+  },
+  "seed": 545,
+  "init_checkpoint": "results\\source_only\\seed_545\\cross_dataset\\RealWorld_to_MHEALTH\\model_last.pt",
+  "init_checkpoint_sha256": "2cbdef2245e794ef13b0076129f4e528445287063c5b7b365598d44337b58649",
+  "ingredients": [
+    "deep_coral",
+    "dann",
+    "dsan"
+  ],
+  "ingredient_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "merging_frequency": "every minibatch",
+  "method_hyperparameters": {
+    "deep_coral": {
+      "learning_rate": 0.001,
+      "source_ce_weight": 3.945924996328309,
+      "alignment_weight": 0.4011226465655544
+    },
+    "dann": {
+      "learning_rate": 0.001,
+      "source_ce_weight": 2.3319460906362983,
+      "alignment_weight": 0.6368426079514223
+    },
+    "dsan": {
+      "learning_rate": 0.005,
+      "source_ce_weight": 5.48964271293941,
+      "alignment_weight": 3.2506241631114037
+    }
+  },
+  "optimizer": "Adam (torch.optim.Adam, L2 weight decay)",
+  "epochs": 30,
+  "batch_size": 32,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "model_selection": "last epoch",
+  "adatime": {
+    "repository": "https://github.com/emadeldeen24/AdaTime",
+    "commit": "2d9be6bd0542e150518afaf8aa0c6ea0823b4a3d",
+    "description": "Iterative multi-method soup (Deep CORAL + DANN + DSAN), merged per epoch or mini-batch"
+  },
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.4.6",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "nondeterminism": "Trained on Apple MPS. PyTorch does not guarantee bitwise reproducible results on MPS; a repeated run with the same seed can differ slightly.",
+  "repository_commit": "6fc5b2ed66ce5b2114479b6d21b4d6f51bff495b",
+  "started_utc": "2026-12-06T00:58:10.467460+00:00",
+  "finished_utc": "2026-12-06T01:00:49.490246+00:00",
+  "train_seconds": 158.9
+}

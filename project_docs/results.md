@@ -583,6 +583,62 @@ DSAN, all runs (all learning rates and transfers) by range of the source weight 
 - DSAN: 48 of 98 random combinations have no collapsed transfer; with an LMMD-to-source ratio at most the AdaTime ratio (the largest without collapse in T7) 40 of 48, above it 8 of 50.
 - Deep CORAL and DANN never collapse, also not at learning rate 1e-2; DSAN collapses in 225 of 600 runs.
 
+## Hyperparameter-tuned methods and soups: DEV against SRC (cross-dataset, five seeds)
+
+**Setup.** Deep CORAL, DANN and DSAN each use one group-level setting from the hyperparameter search (section above), chosen without target labels: by SRC, the smallest mean source-validation cross-entropy over the six transfers (combinations 48 / 28 / 83 for Deep CORAL / DANN / DSAN), or by DEV, the smallest mean of AdaTime's original deep embedded validation risk, column `dev_risk` of the search (domain classifier seed 52; not the corrected DEV of the section above; a combination whose DEV is not finite on every transfer is skipped): 73 / 33 / 13. With these settings the final-checkpoint soup averages the three final models uniformly, and the two iterative soups merge the three after every epoch or every mini-batch. Every run continues the source-only model of its own seed for 30 epochs (CUDA GPU of the project partner); Source Only is that source-only model and is ranked like the other rows. Target labels are used only for scoring.
+
+**Reading the heatmaps.** A cell is the mean over the five seeds. MRR: in each transfer the seven rows are ranked by that mean (best = 1, ties share the best rank), the reciprocal ranks are averaged over the transfers in which every row has all five seeds (here 6 of 6). Rows are sorted by MRR, separately in each panel. MRR only compares the seven rows of one figure; DEV and SRC share only the Source Only row. Seed SD per cell: `results/tables/N5b_<dev|src>_cells.csv`; collapses (source-test weighted F1 below 0.20): `N5b_<dev|src>_collapse.csv`.
+
+**Figure 20.** DEV selection, target test (main figure).
+
+![Figure 20](figures/fig20_hp_soup_heatmap_dev_target_test.png)
+
+**Figure 21.** DEV selection, target val.
+
+![Figure 21](figures/fig21_hp_soup_heatmap_dev_target_val.png)
+
+**Figure 22.** SRC selection, target test.
+
+![Figure 22](figures/fig22_hp_soup_heatmap_src_target_test.png)
+
+**Figure 23.** SRC selection, target val.
+
+![Figure 23](figures/fig23_hp_soup_heatmap_src_target_val.png)
+
+**DEV against SRC** (target test; mean over the six transfers per seed, then mean ± SD over the five seeds, in %; MRR as in the figures; `results/tables/N5b_dev_vs_src.csv`):
+
+| Model | Weighted F1 DEV | Weighted F1 SRC | Macro F1 DEV | Macro F1 SRC | MRR wF1 DEV | MRR wF1 SRC | MRR mF1 DEV | MRR mF1 SRC |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source Only (baseline; ranked reference) | 25.1 ± 1.6 | 25.1 ± 1.6 | 22.8 ± 1.5 | 22.8 ± 1.5 | 0.22 | 0.22 | 0.22 | 0.30 |
+| Deep CORAL | 31.3 ± 5.2 | 33.4 ± 3.8 | 29.1 ± 4.0 | 29.6 ± 2.7 | 0.45 | 0.43 | 0.46 | 0.40 |
+| DANN | 39.1 ± 3.7 | 34.8 ± 3.4 | 36.9 ± 3.8 | 32.0 ± 3.4 | 0.36 | 0.39 | 0.40 | 0.31 |
+| DSAN | 37.0 ± 2.8 | 36.3 ± 2.5 | 34.5 ± 3.7 | 33.9 ± 2.9 | 0.44 | 0.63 | 0.42 | 0.74 |
+| Final-checkpoint soup | 19.4 ± 3.9 | 10.8 ± 2.1 | 17.9 ± 3.3 | 10.2 ± 2.1 | 0.18 | 0.16 | 0.19 | 0.15 |
+| Iterative soup (epoch) | 36.3 ± 2.4 | 32.8 ± 2.1 | 34.4 ± 2.7 | 29.5 ± 2.0 | 0.42 | 0.28 | 0.51 | 0.27 |
+| Iterative soup (mini-batch) | 36.7 ± 3.6 | 34.3 ± 3.5 | 33.5 ± 3.3 | 31.9 ± 3.5 | 0.52 | 0.49 | 0.40 | 0.43 |
+
+**DEV: weakness and seed spread** (target test, weighted F1, points; collapsed = source-test weighted F1 below 0.20, of 30 runs):
+
+| Model | Transfers below Source Only | Median seed SD | Largest seed SD | Collapsed runs |
+|---|---:|---:|---:|---:|
+| Deep CORAL | 0/6 | 8.6 | 10.0 (MH → P2) | 0/30 |
+| DANN | 1/6 | 9.8 | 23.3 (MH → P2) | 0/30 |
+| DSAN | 1/6 | 9.8 | 11.5 (RW → MH) | 0/30 |
+| Final-checkpoint soup | 3/6 | 10.2 | 18.8 (P2 → RW) | 1/30 |
+| Iterative soup (epoch) | 1/6 | 12.2 | 17.2 (MH → RW) | 0/30 |
+| Iterative soup (mini-batch) | 2/6 | 9.8 | 14.9 (P2 → MH) | 0/30 |
+
+**SRC: weakness and seed spread** (target test, weighted F1, points; collapsed = source-test weighted F1 below 0.20, of 30 runs):
+
+| Model | Transfers below Source Only | Median seed SD | Largest seed SD | Collapsed runs |
+|---|---:|---:|---:|---:|
+| Deep CORAL | 0/6 | 7.4 | 11.3 (P2 → RW) | 0/30 |
+| DANN | 1/6 | 8.8 | 11.3 (P2 → MH) | 0/30 |
+| DSAN | 1/6 | 10.9 | 14.6 (P2 → MH) | 0/30 |
+| Final-checkpoint soup | 5/6 | 5.4 | 8.3 (MH → RW) | 13/30 |
+| Iterative soup (epoch) | 1/6 | 5.0 | 12.2 (P2 → MH) | 0/30 |
+| Iterative soup (mini-batch) | 1/6 | 7.8 | 12.9 (RW → MH) | 0/30 |
+
 ## Limitations
 
 Five seeds that all start from one source-only model, the last epoch without model selection, loss weights taken over from another benchmark without tuning, and small target test sets on some transfers limit what these numbers show. See [limitations.md](limitations.md).

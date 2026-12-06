@@ -1,0 +1,8 @@
+variant,runs_with_duration,total_seconds,total_minutes
+baseline,24,850.1,14.2
+hp_tuned/deep_coral,30,554.7,9.2
+hp_tuned/dann,30,701.4,11.7
+hp_tuned/dsan,30,761.9,12.7
+hp_tuned/soup_final,0,0.0,0.0
+hp_tuned/iterative_soup,30,1930.1,32.2
+hp_tuned/iterative_soup_minibatch,30,2251.3,37.5

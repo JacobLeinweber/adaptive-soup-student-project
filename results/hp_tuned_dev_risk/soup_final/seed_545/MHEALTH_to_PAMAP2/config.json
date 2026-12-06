@@ -1,0 +1,68 @@
+{
+  "method": "hp_tuned_final_checkpoint_soup",
+  "transfer": "MHEALTH_to_PAMAP2",
+  "family": "cross_dataset",
+  "source": "MHEALTH",
+  "target": "PAMAP2",
+  "label_map": {
+    "lying": 0,
+    "sitting": 1,
+    "standing": 2,
+    "walking": 3,
+    "running": 4
+  },
+  "seed": 545,
+  "init_checkpoint": "results\\source_only\\seed_545\\cross_dataset\\MHEALTH_to_PAMAP2\\model_last.pt",
+  "init_checkpoint_sha256": "84cfe788a53f9075ef3861d466e68d4732d43937729248c092f64e2678da3380",
+  "checkpoint_sha256": "c9243c4a11842febce4813e673b1717445da5801da7a4cb168974ef862dc08c1",
+  "ingredients": [
+    "hp_tuned_dev_risk/deep_coral",
+    "hp_tuned_dev_risk/dann",
+    "hp_tuned_dev_risk/dsan"
+  ],
+  "ingredient_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "ingredient_hyperparameters": {
+    "deep_coral": {
+      "combination": 73,
+      "origin": "random",
+      "selection_metric": "mean dev_risk over all six cross-dataset transfers (minimize)",
+      "mean_dev_risk": -30454.772487059116,
+      "learning_rate": 0.001,
+      "source_ce_weight": 3.945924996328309,
+      "alignment_weight": 0.4011226465655544
+    },
+    "dann": {
+      "combination": 33,
+      "origin": "random",
+      "selection_metric": "mean dev_risk over all six cross-dataset transfers (minimize)",
+      "mean_dev_risk": -124299238.07381283,
+      "learning_rate": 0.001,
+      "source_ce_weight": 2.3319460906362983,
+      "alignment_weight": 0.6368426079514223
+    },
+    "dsan": {
+      "combination": 13,
+      "origin": "random",
+      "selection_metric": "mean dev_risk over all six cross-dataset transfers (minimize)",
+      "mean_dev_risk": -75.60950170182188,
+      "learning_rate": 0.005,
+      "source_ce_weight": 5.48964271293941,
+      "alignment_weight": 3.2506241631114037
+    }
+  },
+  "averaging": "uniform arithmetic mean of the three final predictor state_dicts",
+  "merging_frequency": "once, after the final training iteration",
+  "target_input": "none",
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.4.6",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "nondeterminism": "Trained on Apple MPS. PyTorch does not guarantee bitwise reproducible results on MPS; a repeated run with the same seed can differ slightly.",
+  "repository_commit": "6fc5b2ed66ce5b2114479b6d21b4d6f51bff495b",
+  "finished_utc": "2026-12-06T00:55:16.729617+00:00"
+}
