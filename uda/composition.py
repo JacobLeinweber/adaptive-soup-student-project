@@ -81,7 +81,7 @@ def normalize_scores(scores: list[float]) -> list[float]:
     s = np.clip(np.asarray(scores, dtype=np.float64), 0.0, None)
     if s.sum() <= 0:
         return [1 / len(s)] * len(s)
-    return list(s / s.sum())
+    return [float(w) for w in s / s.sum()]
 
 
 def aggregate_weights(per_run_weights: list[list[float]]) -> list[float]:
@@ -89,7 +89,7 @@ def aggregate_weights(per_run_weights: list[list[float]]) -> list[float]:
     if not per_run_weights:
         raise ValueError("No per-run weights to aggregate")
     median = np.median(np.asarray(per_run_weights, dtype=np.float64), axis=0)
-    return list(median / median.sum())
+    return [float(w) for w in median / median.sum()]
 
 
 def reciprocal_ranks(values: dict[str, float], lower_is_better: bool) -> dict[str, float]:
