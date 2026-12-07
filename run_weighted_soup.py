@@ -197,6 +197,8 @@ def run(args: argparse.Namespace) -> None:
         scope = (CROSS_DATASET_TRANSFERS, SEEDS) if args.c2_scope == "all" else (transfers, seeds)
         w = load_or_compute_c2(experiment_root, results_root, args.selection_criterion, selection, scope, device,
                                commit, args.recompute_c2, train_missing=args.epochs is None)
+        if args.c2_only:
+            return
         label = weight_label(w)
         if label in points:
             print(f"C2 weights equal grid point {label}; it is run once", flush=True)
@@ -243,6 +245,7 @@ def main() -> None:
                         help="(transfer, seed) pairs the C2 weights are computed from: all 6 x 5 (default) "
                              "or only those of this run")
     parser.add_argument("--recompute-c2", action="store_true", help="ignore an existing c2_weights.json")
+    parser.add_argument("--c2-only", action="store_true", help="only compute and store the C2 weights, no soup runs")
     parser.add_argument("--selection-criterion", choices=tuple(SELECTION_CRITERIA), default="dev_risk",
                         help="which search selection gives the branch hyperparameters (default dev_risk: 73/33/13)")
     parser.add_argument("--criteria", type=Path, default=DEFAULT_CRITERIA)
@@ -257,6 +260,8 @@ def main() -> None:
         parser.error("MPS is not available")
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA is not available")
+    if args.c2_only and args.weights == "grid":
+        parser.error("--c2-only needs --weights c2 or both")
     if args.epochs is not None and args.output_name is None:
         parser.error("--epochs is for smoke tests; give an --output-name so that the real result folder stays clean")
     args.transfers = args.transfers or (list(TEST_TRANSFERS) if args.stage == "test"
