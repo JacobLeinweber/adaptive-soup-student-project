@@ -1,0 +1,67 @@
+{
+  "weights": [
+    0.29364487181277266,
+    0.3695940665751343,
+    0.33676106161209307
+  ],
+  "order": [
+    "deep_coral",
+    "dann",
+    "dsan"
+  ],
+  "score": "information maximization on target train (SHOT): H(mean p) - mean H(p), eval mode, no labels",
+  "per_run_weights": "w_m = s_m / sum(s) per (transfer, seed); final = median per method, normalized",
+  "transfers": [
+    "PAMAP2_to_RealWorld",
+    "RealWorld_to_PAMAP2",
+    "PAMAP2_to_MHEALTH",
+    "MHEALTH_to_PAMAP2",
+    "RealWorld_to_MHEALTH",
+    "MHEALTH_to_RealWorld"
+  ],
+  "seeds": [
+    52,
+    100,
+    445,
+    545,
+    881
+  ],
+  "ingredient_hyperparameters": {
+    "deep_coral": {
+      "combination": 73,
+      "origin": "random",
+      "selection_metric": "mean dev_risk over all six cross-dataset transfers (minimize)",
+      "mean_dev_risk": -30454.772487059116,
+      "learning_rate": 0.001,
+      "source_ce_weight": 3.945924996328309,
+      "alignment_weight": 0.4011226465655544
+    },
+    "dann": {
+      "combination": 33,
+      "origin": "random",
+      "selection_metric": "mean dev_risk over all six cross-dataset transfers (minimize)",
+      "mean_dev_risk": -124299238.07381283,
+      "learning_rate": 0.001,
+      "source_ce_weight": 2.3319460906362983,
+      "alignment_weight": 0.6368426079514223
+    },
+    "dsan": {
+      "combination": 13,
+      "origin": "random",
+      "selection_metric": "mean dev_risk over all six cross-dataset transfers (minimize)",
+      "mean_dev_risk": -75.60950170182188,
+      "learning_rate": 0.005,
+      "source_ce_weight": 5.48964271293941,
+      "alignment_weight": 3.2506241631114037
+    }
+  },
+  "single_models": "results/hp_tuned_dev_risk/<method>",
+  "device": "mps",
+  "torch": "2.14.1",
+  "numpy": "2.4.6",
+  "python": "3.13.15",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "nondeterminism": "Trained on Apple MPS. PyTorch does not guarantee bitwise reproducible results on MPS; a repeated run with the same seed can differ slightly.",
+  "repository_commit": "23c2ec84ed5341df28fe256509684e4977189616",
+  "finished_utc": "2026-12-07T00:59:56.347393+00:00"
+}
