@@ -43,3 +43,20 @@ python make_soup_hp_search_tables.py --root results/soup_hp_search_dev_risk
 ## What to send back
 `results/soup_hp_search_dev_risk/` without `*.pt` (tables, `plan_*.json`, `criteria.json`, `config.json`,
 predictions), plus the console log.
+
+## Other transfers (cross-gender, cross-age)
+The hyperparameters (73 / 33 / 13) and the soup combinations stay those selected on the six cross-dataset
+transfers; nothing is selected again. Prerequisites: the source-only checkpoints of all five seeds for
+`cross_gender` and `cross_age` and the finished soup search (`results/soup_hp_search_dev_risk/tables/selection.json`).
+
+1. Single methods and uniform soups (end, epoch, mini-batch), 6 transfers x 5 seeds; tables go to
+`results/hp_tuned_dev_risk/tables_cross_age_cross_gender/`, the cross-dataset tables stay untouched:
+```bash
+python run_hp_soup_experiment.py --selection-criterion dev_risk --device cuda --transfers PAMAP2_male_to_PAMAP2_female PAMAP2_female_to_PAMAP2_male RealWorld_male_to_RealWorld_female RealWorld_female_to_RealWorld_male RealWorld_below30_to_RealWorld_age30plus RealWorld_age30plus_to_RealWorld_below30
+```
+2. The soups chosen by DEV in the soup search, one call per frequency (30 runs each, no tables):
+```bash
+python run_soup_hp_search.py --stage other --merge-frequency epoch --device cuda
+python run_soup_hp_search.py --stage other --merge-frequency minibatch --device cuda
+```
+Send back `results/hp_tuned_dev_risk/` and `results/soup_hp_search_dev_risk/` without `*.pt`, plus the log.

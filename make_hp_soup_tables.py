@@ -37,9 +37,20 @@ def variants(tuned_dir: str = DEFAULT_TUNED_DIR) -> tuple[str, ...]:
     return ("baseline", *(f"{tuned_dir}/{name}" for name in TUNED_VARIANTS))
 
 
-def tables_dir(results_root: Path, tuned_dir: str = DEFAULT_TUNED_DIR) -> Path:
-    """results/<tuned_dir>/tables for every selection, kept out of results/tables (see the module docstring)."""
-    return results_root / tuned_dir / "tables"
+def family_suffix(transfers) -> str:
+    """'' for the cross-dataset transfers (the selection), else '_<families>', e.g. '_cross_age_cross_gender'.
+
+    The hyperparameters are selected on the six cross-dataset transfers; runs of the other families with the
+    same selection get their own selection file and tables, so the cross-dataset ones are never overwritten.
+    """
+    families = sorted({transfer.family for transfer in transfers})
+    return "" if families == ["cross_dataset"] else "_" + "_".join(families)
+
+
+def tables_dir(results_root: Path, tuned_dir: str = DEFAULT_TUNED_DIR, transfers=None) -> Path:
+    """results/<tuned_dir>/tables for every selection, kept out of results/tables (see the module docstring).
+    Transfers of other families than cross_dataset go to results/<tuned_dir>/tables_<families>/."""
+    return results_root / tuned_dir / ("tables" + (family_suffix(transfers) if transfers else ""))
 
 
 def run_dir(results_root: Path, variant: str, transfer: Transfer, seed: int) -> Path:
@@ -51,7 +62,8 @@ def run_dir(results_root: Path, variant: str, transfer: Transfer, seed: int) -> 
 def summary_rows(scores: dict, transfers: tuple[Transfer, ...], seeds: tuple[int, ...],
                  tuned_dir: str = DEFAULT_TUNED_DIR) -> list[list]:
     scopes = [("transfer", transfer.family, transfer.name, [transfer.name]) for transfer in transfers]
-    scopes.append(("group", "cross_dataset", "cross_dataset", [transfer.name for transfer in transfers]))
+    for family in sorted({transfer.family for transfer in transfers}):
+        scopes.append(("group", family, family, [t.name for t in transfers if t.family == family]))
     rows = []
     for kind, family, name, members in scopes:
         for variant in variants(tuned_dir):
@@ -74,7 +86,7 @@ def compile_results(results_root: Path, transfers: tuple[Transfer, ...], seeds: 
     if not tuned_dir or Path(tuned_dir).name != tuned_dir:
         raise ValueError(f"--tuned-dir must be a single folder name below the results folder: {tuned_dir!r}")
     variant_names = variants(tuned_dir)
-    tables = check_output_dir(tables_dir(results_root, tuned_dir))
+    tables = check_output_dir(tables_dir(results_root, tuned_dir, transfers))
     tables.mkdir(parents=True, exist_ok=True)
     missing = [
         str(run_dir(results_root, variant, transfer, seed))
@@ -164,7 +176,7 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results-dir", type=Path, default=ROOT / "results")
-    parser.add_argument("--transfers", nargs="+", choices=[t.name for t in TRANSFERS if t.family == "cross_dataset"],
+    parser.add_argument("--transfers", nargs="+", choices=[t.name for t in TRANSFERS],
                         default=[t.name for t in TRANSFERS if t.family == "cross_dataset"])
     parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=list(SEEDS))
     parser.add_argument("--tuned-dir", default=DEFAULT_TUNED_DIR,

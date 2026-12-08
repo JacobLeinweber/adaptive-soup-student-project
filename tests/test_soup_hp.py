@@ -31,5 +31,20 @@ class SoupHpTests(unittest.TestCase):
         self.assertEqual(grid[REFERENCE_LABEL]["hyperparameters"], BASE)
 
 
+class FamilySuffixTests(unittest.TestCase):
+    def test_cross_dataset_keeps_the_old_names_and_other_families_get_their_own(self):
+        from make_hp_soup_tables import family_suffix, tables_dir
+        from pathlib import Path
+        from src.training.experiments import TRANSFERS
+        cross = [t for t in TRANSFERS if t.family == "cross_dataset"]
+        other = [t for t in TRANSFERS if t.family != "cross_dataset"]
+        self.assertEqual(family_suffix(cross), "")
+        self.assertEqual(family_suffix(other), "_cross_age_cross_gender")
+        root = Path("results")
+        self.assertEqual(tables_dir(root, "hp_tuned_dev_risk", cross), root / "hp_tuned_dev_risk" / "tables")
+        self.assertEqual(tables_dir(root, "hp_tuned_dev_risk", other),
+                         root / "hp_tuned_dev_risk" / "tables_cross_age_cross_gender")
+
+
 if __name__ == "__main__":
     unittest.main()

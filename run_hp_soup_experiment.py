@@ -22,7 +22,7 @@ import numpy as np
 import torch
 
 from create_method_soup import create_soups
-from make_hp_soup_tables import compile_results
+from make_hp_soup_tables import compile_results, family_suffix
 from run_iterative_soup import normalize_weights, run_iterative_soup_one
 from src.training.experiments import TRANSFERS, Transfer
 from src.training.train_transfer import ROOT
@@ -304,7 +304,7 @@ def run_experiment(
     commit = clean_commit()
     experiment_root = check_output_dir(results_root)
     tuned_name = tuned_root_name(criterion)
-    selection_path = experiment_root / tuned_name / "selection.json"
+    selection_path = experiment_root / tuned_name / f"selection{family_suffix(transfers)}.json"
     write_json(selection_path, {
         "criteria_file": str(criteria_path.relative_to(ROOT)) if criteria_path.is_relative_to(ROOT) else str(criteria_path),
         "selection_criterion": criterion,
@@ -349,8 +349,11 @@ def run_experiment(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--transfers", nargs="+", choices=[transfer.name for transfer in CROSS_DATASET_TRANSFERS],
-                        default=[transfer.name for transfer in CROSS_DATASET_TRANSFERS])
+    parser.add_argument("--transfers", nargs="+", choices=[transfer.name for transfer in TRANSFERS],
+                        default=[transfer.name for transfer in CROSS_DATASET_TRANSFERS],
+                        help="default: the six cross-dataset transfers the hyperparameters were selected on; other "
+                             "families (cross_gender, cross_age) reuse that selection and get their own "
+                             "selection_<families>.json and tables_<families>/")
     parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=list(SEEDS))
     parser.add_argument("--weights", type=float, nargs=3, default=SOUP_WEIGHTS,
                         help="Relative [deep_coral, dann, dsan] soup weights; default is uniform")
@@ -374,7 +377,7 @@ def main() -> None:
     except ValueError as error:
         parser.error(str(error))
 
-    transfers = tuple(transfer for transfer in CROSS_DATASET_TRANSFERS if transfer.name in args.transfers)
+    transfers = tuple(transfer for transfer in TRANSFERS if transfer.name in args.transfers)
     run_experiment(
         transfers, tuple(args.seeds), weights, args.criteria, args.results_dir,
         torch.device(args.device), args.overwrite, args.selection_criterion,

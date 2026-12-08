@@ -21,6 +21,9 @@ Stages (one merging frequency per call, --merge-frequency):
                      runs of the test stage are reused
     --stage final    the combination chosen label-free from the search (DEV, MRR over transfers) and the
                      reference (uniform soup, DEV hyperparameters) with the other four seeds
+    --stage other    the combination chosen in the search, all 5 seeds, on transfers of the other families
+                     (--transfers, cross_gender / cross_age); no new selection there, no tables (the
+                     selection and its tables stay those of the cross-dataset search)
 Every soup run stores its label-free criteria (criteria.json, as run_weighted_soup.py). The selection and the
 report tables are written by make_soup_hp_search_tables.py (only that script reads target labels).
 
@@ -47,6 +50,7 @@ from run_hp_soup_experiment import (
 )
 from run_iterative_soup import run_iterative_soup_one
 from run_weighted_soup import FREQUENCIES, SEARCH_CONFIG, TEST_TRANSFERS, VARIANT, soup_criteria, weighted_root_name
+from src.training.experiments import TRANSFERS
 from src.training.train_transfer import ROOT
 from src.training.utils import SEED, write_json
 from uda import runs
@@ -120,7 +124,17 @@ def run(args: argparse.Namespace) -> None:
         stored = json.loads(plan_path.read_text(encoding="utf-8"))
         if stored["combinations"] != grid:
             raise ValueError(f"{plan_path} holds another grid; use another --output-name or remove the folder")
-    if args.stage == "final":
+    if args.stage == "other":
+        chosen_path = experiment_root / "tables" / "selection.json"
+        if not chosen_path.is_file():
+            raise FileNotFoundError(f"{chosen_path} is missing; run the search stage and its tables first")
+        chosen = json.loads(chosen_path.read_text(encoding="utf-8"))["chosen"][frequency][args.final_criterion]
+        todo = {chosen: grid[chosen]}
+        transfers = tuple(t for t in TRANSFERS if t.name in args.transfers)
+        seeds = tuple(SEEDS)
+        args.no_tables = True
+        print(f"other transfers: {chosen} (chosen by {args.final_criterion} on the cross-dataset search)", flush=True)
+    elif args.stage == "final":
         chosen_path = experiment_root / "tables" / "selection.json"
         if not chosen_path.is_file():
             raise FileNotFoundError(f"{chosen_path} is missing; run the search stage and its tables first")
@@ -166,7 +180,11 @@ def run(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--stage", choices=("test", "search", "final"), default="test")
+    parser.add_argument("--stage", choices=("test", "search", "final", "other"), default="test")
+    parser.add_argument("--transfers", nargs="+",
+                        choices=[t.name for t in TRANSFERS if t.family != "cross_dataset"],
+                        default=[t.name for t in TRANSFERS if t.family != "cross_dataset"],
+                        help="--stage other only: transfers of the other families (default: all six)")
     parser.add_argument("--merge-frequency", choices=FREQUENCIES, required=True)
     parser.add_argument("--weights", nargs="+", default=["uniform", "c2", "best"],
                         help="weight points: uniform, c2, best, or grid labels like w_3-2-1 (default: uniform c2 best)")
