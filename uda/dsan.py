@@ -20,6 +20,7 @@ import torch.nn.functional as F
 
 from src.training.model import SelfHARCNN
 from src.training.utils import seed_everything
+from . import epoch_eval
 from .features import extract_features
 from .training import CyclicTargetSampler
 
@@ -170,6 +171,7 @@ def train_dsan(
         }
         if not all(math.isfinite(record[key]) for key in ("source_ce", "lmmd", "total")):
             log(f"warning: non-finite loss in epoch {epoch}")
+        record.update(epoch_eval.evaluate(model))
         history.append(record)
         log(f"epoch {epoch:2d}  source_ce {record['source_ce']:.5f}  lmmd {record['lmmd']:.5f}  "
             f"confidence {record['pseudo_label_confidence']:.3f}  shared {record['shared_classes']:.2f}  "

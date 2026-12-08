@@ -36,6 +36,7 @@ from uda.data import (
     sha256,
 )
 from uda.evaluation import SPLITS, predict
+from uda import epoch_eval
 from uda.hp_search import Combination, train_run
 from uda.runs import (
     BASELINE,
@@ -298,6 +299,7 @@ def run_experiment(
     device: torch.device,
     overwrite: bool,
     criterion: str = DEFAULT_SELECTION_CRITERION,
+    with_epoch_eval: bool = False,
 ) -> None:
     selection = select_hyperparameters(criteria_path, criterion)
     parameters = method_parameters(selection)
@@ -317,11 +319,14 @@ def run_experiment(
 
     for seed in seeds:
         for transfer in transfers:
+            if with_epoch_eval:
+                epoch_eval.activate(transfer, device)
             for method in METHODS:
                 train_tuned_model(
                     transfer, seed, method, selection[method], experiment_root, device, commit, overwrite,
                     criterion,
                 )
+            epoch_eval.deactivate()
 
     create_soups(
         [f"{tuned_name}/{method}" for method in METHODS],
@@ -336,11 +341,14 @@ def run_experiment(
             if not soup_checkpoint.is_file():
                 raise FileNotFoundError(f"Final soup checkpoint was not created: {soup_checkpoint}")
             evaluate_final_soup(transfer, seed, experiment_root, device, selection, commit, overwrite, criterion)
+            if with_epoch_eval:
+                epoch_eval.activate(transfer, device)
             for frequency in ("epoch", "minibatch"):
                 run_iterative_soup_one(
                     transfer, seed, weights, experiment_root / tuned_name, device, overwrite,
                     frequency, parameters,
                 )
+            epoch_eval.deactivate()
 
     compile_results(experiment_root, transfers, seeds, tuned_name)
     if clean_commit() != commit:
@@ -365,6 +373,10 @@ def main() -> None:
     parser.add_argument("--results-dir", type=Path, default=ROOT / "results")
     parser.add_argument("--device", default="mps")
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--epoch-eval", action="store_true",
+                        help="evaluate every model after every epoch and add the columns of uda/epoch_eval.py to "
+                             "train_log.csv (epoch curves); runs that are already finished in --results-dir are "
+                             "skipped and keep their logs without these columns")
     args = parser.parse_args()
     if args.device == "mps" and not torch.backends.mps.is_available():
         parser.error("MPS is not available")
@@ -380,7 +392,7 @@ def main() -> None:
     transfers = tuple(transfer for transfer in TRANSFERS if transfer.name in args.transfers)
     run_experiment(
         transfers, tuple(args.seeds), weights, args.criteria, args.results_dir,
-        torch.device(args.device), args.overwrite, args.selection_criterion,
+        torch.device(args.device), args.overwrite, args.selection_criterion, args.epoch_eval,
     )
 
 

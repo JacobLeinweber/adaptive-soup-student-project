@@ -17,6 +17,7 @@ import torch.nn.functional as F
 
 from src.training.model import SelfHARCNN
 from src.training.utils import seed_everything
+from . import epoch_eval
 from .features import extract_features
 from .losses import coral_loss
 
@@ -115,6 +116,7 @@ def train_continued(
             "target_passes": target_sampler.passes if target_sampler is not None else 0,
             "seconds": time.perf_counter() - started,
         }
+        record.update(epoch_eval.evaluate(model))
         history.append(record)
         log(f"epoch {epoch:2d}  source_ce {record['source_ce']:.5f}  coral {record['coral']:.3e}  "
             f"total {record['total']:.5f}  ({record['seconds']:.1f}s)")

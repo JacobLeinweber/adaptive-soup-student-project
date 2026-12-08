@@ -22,6 +22,7 @@ from torch.autograd import Function
 
 from src.training.model import SelfHARCNN
 from src.training.utils import seed_everything
+from . import epoch_eval
 from .features import extract_features
 from .training import CyclicTargetSampler
 
@@ -162,6 +163,7 @@ def train_dann(
             "target_passes": target_sampler.passes,
             "seconds": time.perf_counter() - started,
         }
+        record.update(epoch_eval.evaluate(model))
         history.append(record)
         log(f"epoch {epoch:2d}  source_ce {record['source_ce']:.5f}  domain_loss {record['domain_loss']:.4f}  "
             f"disc_acc s {record['disc_acc_source']:.3f} t {record['disc_acc_target']:.3f}  "

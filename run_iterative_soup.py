@@ -26,6 +26,7 @@ from src.training.train_transfer import ROOT
 from src.training.utils import write_json
 from uda.dann import DISCRIMINATOR_BETAS, DISCRIMINATOR_HIDDEN, DomainDiscriminator, GradientReversal, reversal_factor
 from uda.data import check_output_dir, get_transfer, load_label_map, load_labeled, load_source_only_model, load_unlabeled, sha256
+from uda import epoch_eval
 from uda.evaluation import SPLITS, predict
 from uda.runs import BASELINE, SEEDS, clean_commit, environment, is_complete, source_only_checkpoint, write_train_log
 from uda.training import CyclicTargetSampler, extract_features, coral_loss
@@ -184,6 +185,7 @@ def train_minibatch_soup(
             **{name: value / steps for name, value in losses.items()},
             "steps": steps,
             "merges": steps,
+            **epoch_eval.evaluate(models[0]),
         })
         print(f"Epoch {epoch + 1}/{epochs} completed with {steps} mini-batch soup merges.", flush=True)
     return history
@@ -391,6 +393,7 @@ def run_iterative_soup_one(
                 "loss_dsan": loss_dsan,
                 "steps": (len(source_x["train"]) + batch_size - 1) // batch_size,
                 "merges": 1,
+                **epoch_eval.evaluate(model_coral),
             })
             print(f"Epoch {epoch + 1}/{epochs} completed and merged via weighted soup.", flush=True)
     else:
