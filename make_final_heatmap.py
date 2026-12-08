@@ -153,7 +153,7 @@ def main() -> None:
     width = 3.0 * len(transfers) + 6.5
     fig = plt.figure(figsize=(width, 1.55 * len(order) + 3.2))
     left, right = 4.6 / width, 2.6 / width
-    ax = fig.add_axes([left, 0.02, 1 - left - right - 0.01, 0.72])
+    ax = fig.add_axes([left, 0.02, 1 - left - right - 0.01, 0.82])
     ax.imshow(m, cmap=cmap, vmin=0, vmax=75, aspect="auto")
     for i, r in enumerate(order):
         for j, t in enumerate(transfers):
@@ -176,7 +176,7 @@ def main() -> None:
         if transfers[j].family != transfers[j - 1].family:
             ax.axvline(j - .5, color=INK, lw=2.5)
     # MRR column
-    ax2 = fig.add_axes([1 - right + 0.005, 0.02, right - 0.02, 0.72], sharey=ax)
+    ax2 = fig.add_axes([1 - right + 0.005, 0.02, right - 0.02, 0.82], sharey=ax)
     best = max(mrr.values())
     ax2.imshow(np.array([[mrr[r]] for r in order]), cmap=LinearSegmentedColormap.from_list(
         "grey", ["#f7f7f7", "#9c9c9c"]), vmin=0, vmax=1, aspect="auto")
@@ -185,7 +185,7 @@ def main() -> None:
                  weight="bold" if mrr[r] == best else "normal")
     ax2.set_xticks([0], ["MRR"])
     ax2.xaxis.tick_top()
-    ax2.tick_params(length=0, labelleft=False)
+    ax2.tick_params(which="both", length=0, labelleft=False)
     for s in ax2.spines.values():
         s.set_visible(False)
     fig.text(0.01, 0.99, "Weighted F1 (%) on the target, mean ± SD over "
